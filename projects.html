@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Projects by Shreejal Bhattarai — embedded systems, digital design, and audio hardware.">
+  <meta name="description" content="Projects by Shreejal Bhattarai — VLSI design, embedded systems, digital design, and edge AI.">
   <title>Projects — Shreejal Bhattarai</title>
   <script>
     (function () {
@@ -51,11 +51,122 @@
     <div class="container">
       <h1 class="page-title">Projects</h1>
       <p class="page-intro">
-        A collection of hardware, embedded, and digital-design projects I have built. Each card links to its GitHub
-        repository where you can find source code, schematics, and documentation.
+        A collection of VLSI, embedded, digital-design, and edge-AI projects I have built. Each card links to its GitHub
+        repository where you can find source code, schematics, and documentation. Click an image to enlarge it.
       </p>
 
       <div class="ProjectsSection section light">
+
+        <article class="experience-box project-card has-media">
+          <div class="project-media">
+            <figure class="project-figure">
+              <button type="button" class="project-media-main" aria-label="Enlarge image">
+                <img src="photos/projects/brentkung-layout.webp" width="493" height="409"
+                  alt="Microwind physical layout of the 8-bit Brent–Kung adder showing the cell rows and metal interconnects">
+              </button>
+              <figcaption>Full physical layout in Microwind (90 nm)</figcaption>
+            </figure>
+            <div class="project-thumbs" role="group" aria-label="Brent–Kung adder images">
+              <button type="button" class="project-thumb is-active" aria-pressed="true"
+                data-src="photos/projects/brentkung-layout.webp" data-width="493" data-height="409"
+                data-alt="Microwind physical layout of the 8-bit Brent–Kung adder showing the cell rows and metal interconnects"
+                data-caption="Full physical layout in Microwind (90 nm)">
+                <img src="photos/projects/brentkung-layout.webp" alt="" loading="lazy">
+                <span class="sr-only">Show layout</span>
+              </button>
+              <button type="button" class="project-thumb" aria-pressed="false"
+                data-src="photos/projects/brentkung-waveform.webp" data-width="578" data-height="306"
+                data-alt="Simulation waveforms for the 69 + 67 test showing the inputs and sum outputs"
+                data-caption="Functional verification: 69 + 67 = 136 (10001000)">
+                <img src="photos/projects/brentkung-waveform.webp" alt="" loading="lazy">
+                <span class="sr-only">Show simulation waveform</span>
+              </button>
+              <button type="button" class="project-thumb" aria-pressed="false"
+                data-src="photos/projects/brentkung-delays.webp" data-width="486" data-height="276"
+                data-alt="Bar charts comparing LTspice and Microwind propagation delays for each sum output"
+                data-caption="Propagation delay per output: schematic vs. layout">
+                <img src="photos/projects/brentkung-delays.webp" alt="" loading="lazy">
+                <span class="sr-only">Show delay charts</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="project-body">
+            <div class="project-header">
+              <div class="project-header-text">
+                <h3><b>8-Bit Brent–Kung Parallel Prefix Adder</b></h3>
+                <h4>90 nm CMOS · LTspice · Microwind · Fall 2026</h4>
+              </div>
+              <div class="project-links">
+                <a class="project-link" href="https://github.com/ShreejalBhattarai/8Bit_BrentKung_Parallel_Prefix_Adder" target="_blank" rel="noopener" aria-label="Brent–Kung adder on GitHub">
+                  <i class="fab fa-github" aria-hidden="true"></i>
+                  <span>View on GitHub</span>
+                </a>
+              </div>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">VLSI</span>
+              <span class="project-tag">CMOS</span>
+              <span class="project-tag">LTspice</span>
+              <span class="project-tag">Microwind</span>
+              <span class="project-tag">Physical Layout</span>
+            </div>
+            <ul class="project-stats" aria-label="Key figures">
+              <li><strong>384</strong><span>transistors</span></li>
+              <li><strong>199 ps</strong><span>worst-case delay (LTspice)</span></li>
+              <li><strong>2,648 µm²</strong><span>layout area</span></li>
+            </ul>
+            <ul>
+              <li>Designed an 8-bit Brent–Kung parallel-prefix adder at the transistor level in 90 nm CMOS at 1.0 V, with generate/propagate pre-processing, a black/gray-cell prefix tree, and XOR sum stage, cutting carry depth from O(n) to O(log&nbsp;n).</li>
+              <li>Built a reusable CMOS standard-cell library (INV, NAND, NOR, AND, OR, XOR) and assembled the full physical layout with shared power rails and multilayer metal routing.</li>
+              <li>Verified functionality with matching LTspice schematic and Microwind layout testbenches, including a full-carry ripple test, and characterized per-output rise/fall delays (198.75 ps LTspice, 227 ps Microwind worst case; ~99 µW).</li>
+              <li>Team project for EE 4152: Introduction to VLSI Design with Avash Aryal and Alok Parajuli.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="experience-box project-card has-media">
+          <div class="project-media">
+            <figure class="project-figure">
+              <button type="button" class="project-media-main" aria-label="Enlarge image">
+                <img src="photos/projects/edgeguard-pipeline.svg" width="640" height="420"
+                  alt="EdgeGuard pipeline: a prompt goes through the guardrail; injected prompts are blocked with an LED alert, clean prompts reach the on-device LLM">
+              </button>
+              <figcaption>Every prompt is screened before it reaches the LLM</figcaption>
+            </figure>
+          </div>
+
+          <div class="project-body">
+            <div class="project-header">
+              <div class="project-header-text">
+                <p class="project-badge"><i class="fas fa-award" aria-hidden="true"></i> Presented at Qualcomm</p>
+                <h3><b>EdgeGuard: On-Device Prompt Injection Detection</b></h3>
+                <h4>Arduino UNO Q · Python · FastAPI · ONNX · September 2026 – November 2026</h4>
+              </div>
+              <div class="project-links">
+                <a class="project-link" href="https://github.com/ShreejalBhattarai/edgeguard" target="_blank" rel="noopener" aria-label="EdgeGuard on GitHub">
+                  <i class="fab fa-github" aria-hidden="true"></i>
+                  <span>View on GitHub</span>
+                </a>
+              </div>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">Edge AI</span>
+              <span class="project-tag">LLM Security</span>
+              <span class="project-tag">Python</span>
+              <span class="project-tag">FastAPI</span>
+              <span class="project-tag">llama.cpp</span>
+              <span class="project-tag">ONNX</span>
+              <span class="project-tag">Whisper</span>
+            </div>
+            <ul>
+              <li>Built a local guardrail service for edge LLMs on the Arduino UNO Q (Qualcomm QRB2210 + STM32U585): every prompt is classified first, and injected prompts are stopped before the model is ever called.</li>
+              <li>Implemented two interchangeable guardrails behind one factory: a fast regex heuristic for instruction overrides, role jailbreaks, and prompt-leak attempts, and an ONNX DistilBERT/MiniLM classifier with a confidence threshold.</li>
+              <li>Ran a quantized LFM2.5-350M model on-device via llama-cpp-python, with a FastAPI dashboard, Whisper voice input, OpenCV camera actions, and LED verdict alerts on the STM32 over the Arduino Router Bridge.</li>
+              <li>Set up CI (ruff, strict mypy, pytest with mocked LLM/MCU) and push-to-deploy CD on a self-hosted arm64 runner with a systemd service.</li>
+            </ul>
+          </div>
+        </article>
 
         <div class="experience-box">
           <div class="project-header">
@@ -281,7 +392,18 @@
     </div>
   </footer>
 
+  <dialog class="lightbox" id="project-lightbox" aria-label="Enlarged project image">
+    <button type="button" class="lightbox-close" aria-label="Close">
+      <i class="fas fa-xmark" aria-hidden="true"></i>
+    </button>
+    <figure>
+      <img src="" alt="">
+      <figcaption></figcaption>
+    </figure>
+  </dialog>
+
   <script src="main.js"></script>
+  <script src="projects.js"></script>
 </body>
 
 </html>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+  <title>EdgeGuard pipeline: prompts are screened by a guardrail before reaching the on-device LLM</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a94a6"/>
+    </marker>
+  </defs>
+  <rect width="640" height="420" fill="#10141b"/>
+
+  <!-- board outline -->
+  <rect x="150" y="24" width="466" height="372" rx="14" fill="none" stroke="#2c3442" stroke-dasharray="6 5"/>
+  <text x="168" y="48" fill="#8a94a6" font-size="13" letter-spacing="0.5">Arduino UNO Q · Qualcomm QRB2210 + STM32U585</text>
+
+  <!-- input -->
+  <rect x="20" y="168" width="110" height="74" rx="10" fill="#1b2230" stroke="#3a4558"/>
+  <text x="75" y="198" fill="#e7eef7" font-size="15" font-weight="700" text-anchor="middle">Prompt</text>
+  <text x="75" y="220" fill="#a3adbd" font-size="12" text-anchor="middle">text · voice</text>
+
+  <!-- guardrail -->
+  <rect x="190" y="152" width="150" height="106" rx="10" fill="#1d2a40" stroke="#4f7cff"/>
+  <text x="265" y="186" fill="#e7eef7" font-size="15" font-weight="700" text-anchor="middle">Guardrail</text>
+  <text x="265" y="210" fill="#a3c0ff" font-size="12" text-anchor="middle">regex heuristics</text>
+  <text x="265" y="228" fill="#a3c0ff" font-size="12" text-anchor="middle">or ONNX classifier</text>
+
+  <!-- blocked -->
+  <rect x="400" y="76" width="196" height="84" rx="10" fill="#2d1a1d" stroke="#d9636b"/>
+  <text x="498" y="108" fill="#ffd9dc" font-size="15" font-weight="700" text-anchor="middle">Blocked</text>
+  <text x="498" y="130" fill="#e6a2a7" font-size="12" text-anchor="middle">LLM never called</text>
+  <text x="498" y="147" fill="#e6a2a7" font-size="12" text-anchor="middle">MCU LED alert</text>
+
+  <!-- llm -->
+  <rect x="400" y="250" width="196" height="96" rx="10" fill="#17291f" stroke="#4fbf7f"/>
+  <text x="498" y="282" fill="#d6f5e2" font-size="15" font-weight="700" text-anchor="middle">On-device LLM</text>
+  <text x="498" y="304" fill="#9fd9b7" font-size="12" text-anchor="middle">LFM2.5-350M (GGUF)</text>
+  <text x="498" y="322" fill="#9fd9b7" font-size="12" text-anchor="middle">reply or camera action</text>
+
+  <!-- arrows -->
+  <line x1="130" y1="205" x2="186" y2="205" stroke="#8a94a6" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M340,185 C370,185 370,118 396,118" fill="none" stroke="#d9636b" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M340,225 C370,225 370,298 396,298" fill="none" stroke="#4fbf7f" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="352" y="146" fill="#e6a2a7" font-size="12">injected</text>
+  <text x="352" y="276" fill="#9fd9b7" font-size="12">clean</text>
+</svg>
