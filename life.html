@@ -15,7 +15,7 @@
   </script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="icon" href="photos/logo.png" type="image/png">
+  <link rel="icon" href="photos/favicon.png" type="image/png">
 </head>
 <body class="minimal">
 
@@ -47,22 +47,6 @@
   <main class="page-main">
     <div class="container">
       <h1 class="page-title">Life</h1>
-
-      <div class="album-admin album-admin--hidden" id="album-admin-panel" hidden>
-        <h2>Edit album (owner)</h2>
-        <p>
-          Uploads are committed to the GitHub repo under <strong>photos/</strong> and listed in
-          <strong>photos/album.json</strong>, so they are permanent for all visitors after GitHub Pages rebuilds.
-          Unlock asks for a GitHub token with Contents write access (kept in this tab only). Prefer JPG/PNG under 8&nbsp;MB.
-        </p>
-        <p class="album-admin-status" id="album-admin-status" role="status" aria-live="polite"></p>
-        <div class="album-admin-actions">
-          <input type="file" id="album-file-input" accept="image/*" multiple aria-label="Add photos to album">
-          <button type="button" class="album-btn" id="album-export">Download album.json</button>
-          <button type="button" class="album-btn danger" id="album-restore-defaults">Reset to defaults</button>
-          <button type="button" class="album-btn" id="album-lock-editor">Lock editor (view-only)</button>
-        </div>
-      </div>
 
       <section class="pictures" id="life-album" aria-label="Photo album"></section>
     </div>
