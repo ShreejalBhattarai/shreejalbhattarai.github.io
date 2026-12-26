@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Projects by Shreejal Bhattarai — VLSI design, embedded systems, digital design, and edge AI.">
+  <meta name="description" content="Projects by Shreejal Bhattarai — VLSI design, automated device measurement, embedded systems, digital design, and edge AI.">
   <title>Projects — Shreejal Bhattarai</title>
   <script>
     (function () {
@@ -51,8 +51,8 @@
     <div class="container">
       <h1 class="page-title">Projects</h1>
       <p class="page-intro">
-        A collection of VLSI, embedded, digital-design, and edge-AI projects I have built. Each card links to its GitHub
-        repository where you can find source code, schematics, and documentation. Click an image to enlarge it.
+        Chip design, lab automation, embedded, and edge-AI projects. Work that is still under way is marked.
+        Click an image to enlarge it.
       </p>
 
       <div class="ProjectsSection section light">
@@ -76,8 +76,8 @@
               </button>
               <button type="button" class="project-thumb" aria-pressed="false"
                 data-src="photos/projects/brentkung-waveform.webp" data-width="578" data-height="306"
-                data-alt="Simulation waveforms for the 69 + 67 test showing the inputs and sum outputs"
-                data-caption="Functional verification: 69 + 67 = 136 (10001000)">
+                data-alt="Microwind waveforms for the 69 + 67 test showing the inputs and sum outputs"
+                data-caption="Microwind layout simulation: 69 + 67 = 136 (10001000)">
                 <img src="photos/projects/brentkung-waveform.webp" alt="" loading="lazy">
                 <span class="sr-only">Show simulation waveform</span>
               </button>
@@ -104,6 +104,7 @@
                 </a>
               </div>
             </div>
+            <p class="project-problem">In a ripple-carry adder every bit waits for the carry before it. A parallel-prefix tree cuts that carry depth from O(n) to O(log&nbsp;n).</p>
             <div class="project-tags">
               <span class="project-tag">VLSI</span>
               <span class="project-tag">CMOS</span>
@@ -113,14 +114,55 @@
             </div>
             <ul class="project-stats" aria-label="Key figures">
               <li><strong>384</strong><span>transistors</span></li>
-              <li><strong>199 ps</strong><span>worst-case delay (LTspice)</span></li>
+              <li><strong>199 / 227 ps</strong><span>worst-case delay (LTspice / layout)</span></li>
               <li><strong>2,648 µm²</strong><span>layout area</span></li>
             </ul>
             <ul>
-              <li>Designed an 8-bit Brent–Kung parallel-prefix adder at the transistor level in 90 nm CMOS at 1.0 V, with generate/propagate pre-processing, a black/gray-cell prefix tree, and XOR sum stage, cutting carry depth from O(n) to O(log&nbsp;n).</li>
-              <li>Built a reusable CMOS standard-cell library (INV, NAND, NOR, AND, OR, XOR) and assembled the full physical layout with shared power rails and multilayer metal routing.</li>
-              <li>Verified functionality with matching LTspice schematic and Microwind layout testbenches, including a full-carry ripple test, and characterized per-output rise/fall delays (198.75 ps LTspice, 227 ps Microwind worst case; ~99 µW).</li>
-              <li>Team project for EE 4152: Introduction to VLSI Design with Avash Aryal and Alok Parajuli.</li>
+              <li>Designed at the transistor level at 1.0 V and laid out in Microwind with a library of INV, NAND, NOR, AND, and OR cells. Team project with Avash Aryal and Alok Parajuli.</li>
+              <li>Verified in both LTspice and Microwind with a 69 + 67 test and a full-carry test. Worst-case delay is 199 ps in LTspice and 227 ps in the Microwind layout.</li>
+              <li>Microwind power is 98.95 µW for the 69 + 67 test and 0.128 mW for the full-carry test.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="experience-box project-card has-media">
+          <!-- Placeholder: replace this <figure> with a .project-media-main button and <img> (see the cards above and below). Expected photo: photos/projects/openflexure-perfboard.webp -->
+          <div class="project-media">
+            <figure class="project-figure">
+              <div class="project-placeholder">
+                <i class="fas fa-image" aria-hidden="true"></i>
+                <span>Photo coming soon</span>
+              </div>
+              <figcaption>Perfboard motor driver</figcaption>
+            </figure>
+          </div>
+
+          <div class="project-body">
+            <div class="project-header">
+              <div class="project-header-text">
+                <p class="project-badge"><i class="fas fa-screwdriver-wrench" aria-hidden="true"></i> In progress</p>
+                <h3><b>OpenFlexure Microscope and Motorized Stage</b></h3>
+                <h4>Arduino Nano · Perfboard · U-Net · August 2026 – Present</h4>
+              </div>
+              <div class="project-links">
+                <a class="project-link" href="https://openflexure.org/" target="_blank" rel="noopener" aria-label="OpenFlexure project website">
+                  <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                  <span>OpenFlexure project</span>
+                </a>
+              </div>
+            </div>
+            <p class="project-problem">Finding usable 2D-material flakes by eye under a microscope is slow. This build pairs a motorized stage with a model that looks for them.</p>
+            <div class="project-tags">
+              <span class="project-tag">Embedded</span>
+              <span class="project-tag">Motor Control</span>
+              <span class="project-tag">Microscopy</span>
+              <span class="project-tag">U-Net</span>
+              <span class="project-tag">2D Materials</span>
+            </div>
+            <ul>
+              <li>Designed and built a custom motor-driver circuit on perfboard around an Arduino Nano.</li>
+              <li>Training a U-Net to detect 2D-material flakes in microscope images. Training is still in progress.</li>
+              <li>Stage motion, imaging, and stitching work using the existing <a href="https://openflexure.org/" target="_blank" rel="noopener">OpenFlexure</a> software, which is the OpenFlexure project’s work, not mine.</li>
             </ul>
           </div>
         </article>
@@ -129,13 +171,20 @@
           <div class="project-media">
             <figure class="project-figure">
               <button type="button" class="project-media-main" aria-label="Enlarge image">
-                <img src="photos/projects/edgeguard-demo.webp" width="1400" height="788"
-                  alt="Live EdgeGuard demo on a laptop for a group gathered around the table at Qualcomm">
+                <img src="photos/projects/edgeguard-pipeline.svg" width="640" height="420"
+                  alt="EdgeGuard pipeline: a prompt goes through the guardrail; injected prompts are blocked with an LED alert, clean prompts reach the on-device LLM">
               </button>
-              <figcaption>Live demo at Qualcomm, November 2026</figcaption>
+              <figcaption>How it works: every prompt is screened before it reaches the LLM</figcaption>
             </figure>
             <div class="project-thumbs" role="group" aria-label="EdgeGuard images">
               <button type="button" class="project-thumb is-active" aria-pressed="true"
+                data-src="photos/projects/edgeguard-pipeline.svg" data-width="640" data-height="420"
+                data-alt="EdgeGuard pipeline: a prompt goes through the guardrail; injected prompts are blocked with an LED alert, clean prompts reach the on-device LLM"
+                data-caption="How it works: every prompt is screened before it reaches the LLM">
+                <img src="photos/projects/edgeguard-pipeline.svg" alt="" loading="lazy">
+                <span class="sr-only">Show pipeline diagram</span>
+              </button>
+              <button type="button" class="project-thumb" aria-pressed="false"
                 data-src="photos/projects/edgeguard-demo.webp" data-width="1400" data-height="788"
                 data-alt="Live EdgeGuard demo on a laptop for a group gathered around the table at Qualcomm"
                 data-caption="Live demo at Qualcomm, November 2026">
@@ -149,13 +198,6 @@
                 <img src="photos/projects/edgeguard-team.webp" alt="" loading="lazy">
                 <span class="sr-only">Show group photo</span>
               </button>
-              <button type="button" class="project-thumb" aria-pressed="false"
-                data-src="photos/projects/edgeguard-pipeline.svg" data-width="640" data-height="420"
-                data-alt="EdgeGuard pipeline: a prompt goes through the guardrail; injected prompts are blocked with an LED alert, clean prompts reach the on-device LLM"
-                data-caption="How it works: every prompt is screened before it reaches the LLM">
-                <img src="photos/projects/edgeguard-pipeline.svg" alt="" loading="lazy">
-                <span class="sr-only">Show pipeline diagram</span>
-              </button>
             </div>
           </div>
 
@@ -167,107 +209,221 @@
                 <h4>Arduino UNO Q · Python · FastAPI · ONNX · September 2026 – November 2026</h4>
               </div>
               <div class="project-links">
-                <a class="project-link" href="https://github.com/ShreejalBhattarai/edgeguard" target="_blank" rel="noopener" aria-label="EdgeGuard on GitHub">
+                <a class="project-link" href="https://github.com/AkhilKas/edgeguard" target="_blank" rel="noopener" aria-label="EdgeGuard team repository on GitHub">
                   <i class="fab fa-github" aria-hidden="true"></i>
-                  <span>View on GitHub</span>
+                  <span>Team repo</span>
+                </a>
+                <a class="project-link" href="https://github.com/ShreejalBhattarai/edgeguard" target="_blank" rel="noopener" aria-label="Shreejal's EdgeGuard fork on GitHub">
+                  <i class="fab fa-github" aria-hidden="true"></i>
+                  <span>My fork</span>
                 </a>
               </div>
             </div>
+            <p class="project-problem">Small language models running on edge devices can be hijacked by injected prompts. EdgeGuard screens every prompt before the model sees it.</p>
             <div class="project-tags">
               <span class="project-tag">Edge AI</span>
               <span class="project-tag">LLM Security</span>
               <span class="project-tag">Python</span>
               <span class="project-tag">FastAPI</span>
-              <span class="project-tag">llama.cpp</span>
               <span class="project-tag">ONNX</span>
               <span class="project-tag">Whisper</span>
             </div>
             <ul>
-              <li>Built a local guardrail service for edge LLMs on the Arduino UNO Q (Qualcomm QRB2210 + STM32U585): every prompt is classified first, and injected prompts are stopped before the model is ever called.</li>
-              <li>Implemented two interchangeable guardrails behind one factory: a fast regex heuristic for instruction overrides, role jailbreaks, and prompt-leak attempts, and an ONNX DistilBERT/MiniLM classifier with a confidence threshold.</li>
-              <li>Ran a quantized LFM2.5-350M model on-device via llama-cpp-python, with a FastAPI dashboard, Whisper voice input, OpenCV camera actions, and LED verdict alerts on the STM32 over the Arduino Router Bridge.</li>
-              <li>Set up CI (ruff, strict mypy, pytest with mocked LLM/MCU) and push-to-deploy CD on a self-hosted arm64 runner with a systemd service.</li>
+              <li>My work: Whisper voice input, automatic microphone selection, camera actions triggered by clean prompts, serving captured photos in the dashboard, and MiniLM classifier training.</li>
+              <li>Team results: regex and ML guardrails, a CI/CD pipeline, and a 34.5 ms median classifier latency on the Arduino UNO Q.</li>
+              <li>Built by a team of three with Akhil and Cameryn, and presented at Qualcomm in San Diego. The main repository is <a href="https://github.com/AkhilKas/edgeguard" target="_blank" rel="noopener">AkhilKas/edgeguard</a>.</li>
             </ul>
           </div>
         </article>
 
-        <div class="experience-box">
-          <div class="project-header">
-            <div class="project-header-text">
-              <h3><b>Enigma 2.0: Embedded Cipher System</b></h3>
-              <h4>Raspberry Pi Pico · Bare-metal C · July 2025 – October 2025</h4>
-            </div>
-            <div class="project-links">
-              <a class="project-link" href="https://github.com/ShreejalBhattarai/Enigma2.0/tree/main/Enigma2.0" target="_blank" rel="noopener" aria-label="Enigma 2.0 on GitHub">
-                <i class="fab fa-github" aria-hidden="true"></i>
-                <span>View on GitHub</span>
-              </a>
-            </div>
+        <article class="experience-box project-card has-media">
+          <!-- Placeholder: replace this <figure> with a .project-media-main button and <img> (see the cards above and below). Expected photo: photos/projects/breakdown-setup.webp -->
+          <div class="project-media">
+            <figure class="project-figure">
+              <div class="project-placeholder">
+                <i class="fas fa-image" aria-hidden="true"></i>
+                <span>Photo coming soon</span>
+              </div>
+              <figcaption>Dielectric breakdown bench setup</figcaption>
+            </figure>
           </div>
-          <div class="project-tags">
-            <span class="project-tag">C</span>
-            <span class="project-tag">PicoSDK</span>
-            <span class="project-tag">UART</span>
-            <span class="project-tag">Shell</span>
-            <span class="project-tag">Cryptography</span>
-          </div>
-          <ul>
-            <li>Built an embedded cryptographic system on Raspberry Pi Pico, implementing the UART protocol for serial communication between host and device.</li>
-            <li>Developed modular bare-metal C code and automated the build process with a shell script, reducing build time by approximately 50%.</li>
-            <li>Used the PicoSDK to implement rotors, reflectors, and a user-friendly terminal-based control interface modeled on the historical Enigma machine.</li>
-          </ul>
-        </div>
 
-        <div class="experience-box">
-          <div class="project-header">
-            <div class="project-header-text">
-              <h3><b>256-bit Matrix Processor Engine</b></h3>
-              <h4>SystemVerilog · Custom ISA · January 2025 – May 2025</h4>
+          <div class="project-body">
+            <div class="project-header">
+              <div class="project-header-text">
+                <p class="project-badge"><i class="fas fa-screwdriver-wrench" aria-hidden="true"></i> In progress</p>
+                <h3><b>Dielectric Breakdown Test Fixture</b></h3>
+                <h4>Keithley 2450 · Python · July 2026 – Present</h4>
+              </div>
+              <div class="project-links">
+                <a class="project-link" href="https://github.com/ShreejalBhattarai/ResistaMet-GUI" target="_blank" rel="noopener" aria-label="ResistaMet-GUI fork on GitHub">
+                  <i class="fab fa-github" aria-hidden="true"></i>
+                  <span>View fork on GitHub</span>
+                </a>
+              </div>
             </div>
-            <div class="project-links">
-              <a class="project-link" href="https://github.com/ShreejalBhattarai/MatrixProcessor" target="_blank" rel="noopener" aria-label="Matrix Processor Engine on GitHub">
-                <i class="fab fa-github" aria-hidden="true"></i>
-                <span>View on GitHub</span>
-              </a>
+            <p class="project-problem">Testing thin dielectric films by hand is slow, and noise or discharge current can look like breakdown. This mode steps the voltage and decides when to stop.</p>
+            <div class="project-tags">
+              <span class="project-tag">Test Automation</span>
+              <span class="project-tag">SMU</span>
+              <span class="project-tag">Python</span>
+              <span class="project-tag">GPIB</span>
+              <span class="project-tag">Thin Films</span>
             </div>
+            <ul>
+              <li>Extended a fork of <a href="https://github.com/PEEKPerformer/ResistaMet-GUI" target="_blank" rel="noopener">ResistaMet-GUI</a> by Brenden Ferland with a dielectric breakdown mode. It steps voltage, stops when consecutive readings pass a leakage threshold, then holds and averages, logging CSV data and metadata.</li>
+              <li>Defined the test method and requirements, ran the bench tests, and directed and tested the implementation.</li>
+              <li>Five bench runs on a Keithley 2450 in SCPI2400 mode exposed false triggers and compliance problems, which shaped the current stop rules. The result is reported as a leakage threshold voltage.</li>
+            </ul>
           </div>
-          <div class="project-tags">
-            <span class="project-tag">SystemVerilog</span>
-            <span class="project-tag">RTL</span>
-            <span class="project-tag">Vivado</span>
-            <span class="project-tag">Digital Design</span>
-          </div>
-          <ul>
-            <li>Designed and verified a 256-bit matrix processing engine in SystemVerilog with a custom ALU and instruction set tailored to matrix operations.</li>
-            <li>Implemented modular RTL blocks and validated functionality using Vivado testbenches and waveform analysis.</li>
-            <li>Verified cycle-accurate execution across 15+ directed and randomized test cases covering edge conditions.</li>
-          </ul>
-        </div>
+        </article>
 
-        <div class="experience-box">
-          <div class="project-header">
-            <div class="project-header-text">
-              <h3><b>Arcade Sound FX Box</b></h3>
-              <h4>Raspberry Pi Pico · MicroPython · December 2025 – January 2026</h4>
+        <article class="experience-box project-card has-media">
+          <div class="project-media">
+            <figure class="project-figure">
+              <button type="button" class="project-media-main" aria-label="Enlarge image">
+                <img src="photos/projects/quantum-mosfet-iv.webp" width="1400" height="711"
+                  alt="Log-log plot of measured MOSFET drain current against drain-source voltage for gate voltages from 4.5 to 8 V">
+              </button>
+              <figcaption>MOSFET data: measured output curves, flat at the 1 A current limit</figcaption>
+            </figure>
+            <div class="project-thumbs" role="group" aria-label="Quantum dot characterization images">
+              <button type="button" class="project-thumb is-active" aria-pressed="true"
+                data-src="photos/projects/quantum-mosfet-iv.webp" data-width="1400" data-height="711"
+                data-alt="Log-log plot of measured MOSFET drain current against drain-source voltage for gate voltages from 4.5 to 8 V"
+                data-caption="MOSFET data: measured output curves, flat at the 1 A current limit">
+                <img src="photos/projects/quantum-mosfet-iv.webp" alt="" loading="lazy">
+                <span class="sr-only">Show MOSFET I–V plot</span>
+              </button>
+              <button type="button" class="project-thumb" aria-pressed="false"
+                data-src="photos/projects/quantum-setup.webp" data-width="1100" data-height="1126"
+                data-alt="Two photos of the bench: a waveform generator on top of a Keithley SourceMeter, and a MOSFET wired on a breadboard"
+                data-caption="Bench setup for the MOSFET validation sweeps">
+                <img src="photos/projects/quantum-setup.webp" alt="" loading="lazy">
+                <span class="sr-only">Show bench setup photos</span>
+              </button>
             </div>
+          </div>
+
+          <div class="project-body">
+            <div class="project-header">
+              <div class="project-header-text">
+                <p class="project-badge"><i class="fas fa-flask" aria-hidden="true"></i> Ongoing research</p>
+                <h3><b>Quantum Dot Characterization</b></h3>
+                <h4>QCoDeS · Keithley 2400 · AFM · January 2025 – Present</h4>
+              </div>
+              <div class="project-links">
+                <a class="project-link" href="https://github.com/ShreejalBhattarai/QCoDeS-framework-collection-for-characterization-using-kiethley-SMU-" target="_blank" rel="noopener" aria-label="QCoDeS characterization code on GitHub">
+                  <i class="fab fa-github" aria-hidden="true"></i>
+                  <span>View on GitHub</span>
+                </a>
+                <a class="project-link" href="https://github.com/ShreejalBhattarai/QCoDeS-framework-collection-for-characterization-using-kiethley-SMU-/blob/main/QS3_Poster_Revised.pdf" target="_blank" rel="noopener" aria-label="Quantum Student Success Summit poster (PDF)">
+                  <i class="fas fa-file-pdf" aria-hidden="true"></i>
+                  <span>Poster</span>
+                </a>
+              </div>
+            </div>
+            <p class="project-problem">Quantum dot devices need many precise, repeatable electrical measurements, which are slow and error-prone by hand.</p>
+            <div class="project-tags">
+              <span class="project-tag">QCoDeS</span>
+              <span class="project-tag">Python</span>
+              <span class="project-tag">SMU</span>
+              <span class="project-tag">AFM</span>
+              <span class="project-tag">hBN</span>
+            </div>
+            <ul>
+              <li>Built a Python/QCoDeS pipeline that controls a Keithley 2400 SourceMeter and a Rigol waveform generator, validated with I–V sweeps of an IRF510 MOSFET.</li>
+              <li>Fabricated 10+ heterostructure devices by stacking with hexagonal boron nitride (hBN), and studied them with AFM, Hall-voltage, and SMU measurements.</li>
+              <li>Presented at the Rice University Quantum Student Success Summit. Work in the Quantum/Nanoelectronics Lab continues toward quantum dot measurements.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="experience-box project-card has-media">
+          <div class="project-media">
+            <figure class="project-figure">
+              <button type="button" class="project-media-main" aria-label="Enlarge image">
+                <img src="photos/projects/matrix-waveform.webp" width="1500" height="209"
+                  alt="Simulation waveform showing the shared data bus, read and write strobes, reset, clock, and address bus over the first 300 nanoseconds">
+              </button>
+              <figcaption>Bus activity in the first 300 ns of simulation</figcaption>
+            </figure>
+          </div>
+
+          <div class="project-body">
+            <div class="project-header">
+              <div class="project-header-text">
+                <p class="project-badge"><i class="fas fa-screwdriver-wrench" aria-hidden="true"></i> In progress</p>
+                <h3><b>Matrix Processor</b></h3>
+                <h4>SystemVerilog · Vivado · Fall 2025</h4>
+              </div>
+              <div class="project-links">
+                <a class="project-link" href="https://github.com/ShreejalBhattarai/MatrixProcessor" target="_blank" rel="noopener" aria-label="Matrix Processor on GitHub">
+                  <i class="fab fa-github" aria-hidden="true"></i>
+                  <span>View on GitHub</span>
+                </a>
+              </div>
+            </div>
+            <p class="project-problem">Matrix math moves a lot of data. This processor passes a whole 4×4 matrix of 16-bit values over a 256-bit bus in one transfer.</p>
+            <div class="project-tags">
+              <span class="project-tag">SystemVerilog</span>
+              <span class="project-tag">RTL</span>
+              <span class="project-tag">FSM</span>
+              <span class="project-tag">Vivado</span>
+              <span class="project-tag">Digital Design</span>
+            </div>
+            <ul>
+              <li>Individual course project built on instructor-provided starter code by Mark W. Welker. My main work is the 16-state execution FSM and the matrix ALU.</li>
+              <li>A shared 256-bit data bus connects memory, the FSM, and separate matrix and integer ALUs. Checked against the course testbench.</li>
+              <li>Known issues: matrix result readback and branch instructions are unfinished, and the main memory source file is not yet in the repository.</li>
+            </ul>
+          </div>
+        </article>
+
+        <h2 class="project-group-title">Smaller builds</h2>
+        <div class="project-small-grid">
+          <article class="experience-box project-small">
+          <div class="project-media">
+            <figure class="project-figure">
+              <button type="button" class="project-media-main" aria-label="Enlarge image">
+                <img src="photos/projects/arcade-box.webp" width="1000" height="750"
+                  alt="Raspberry Pi Pico on a breadboard with three push buttons, LEDs, resistors, and jumper wires">
+              </button>
+              <figcaption>Breadboard build</figcaption>
+            </figure>
+          </div>
+            <h3><b>Arcade Sound FX Box</b></h3>
+            <h4>Raspberry Pi Pico · MicroPython · December 2025 – January 2026</h4>
+            <p>Three buttons trigger coin, laser, and explosion sounds, synthesized as PWM square waves with matching LEDs and debounced inputs. It runs standalone on USB power.</p>
             <div class="project-links">
-              <a class="project-link" href="https://github.com/ShreejalBhattarai/Arcade-Sound-FX-Box-Raspberry-Pi-Pico" target="_blank" rel="noopener" aria-label="Arcade Sound FX Box on GitHub">
-                <i class="fab fa-github" aria-hidden="true"></i>
-                <span>View on GitHub</span>
-              </a>
+                <a class="project-link" href="https://github.com/ShreejalBhattarai/Arcade-Sound-FX-Box-Raspberry-Pi-Pico" target="_blank" rel="noopener" aria-label="Arcade Sound FX Box on GitHub">
+                  <i class="fab fa-github" aria-hidden="true"></i>
+                  <span>GitHub</span>
+                </a>
+                <a class="project-link" href="https://youtu.be/knK2-xbdAw0" target="_blank" rel="noopener" aria-label="Arcade Sound FX Box demo video on YouTube">
+                  <i class="fab fa-youtube" aria-hidden="true"></i>
+                  <span>Demo video</span>
+                </a>
             </div>
-          </div>
-          <div class="project-tags">
-            <span class="project-tag">MicroPython</span>
-            <span class="project-tag">PWM</span>
-            <span class="project-tag">GPIO</span>
-            <span class="project-tag">Embedded</span>
-          </div>
-          <ul>
-            <li>Built a standalone audio effects box on Raspberry Pi Pico using MicroPython, with no external audio hardware required.</li>
-            <li>Generated real-time retro arcade sound effects through PWM output, synthesizing waveforms directly on the microcontroller.</li>
-            <li>Interfaced buttons and LEDs with debounced GPIO inputs and synchronized visual feedback to the audio output.</li>
-          </ul>
+          </article>
+
+          <article class="experience-box project-small">
+            <h3><b>Enigma 2.0</b></h3>
+            <h4>Raspberry Pi Pico · C · Pico SDK · July 2025 – March 2026</h4>
+            <p>A software replica of the Enigma cipher machine, with rotors, a reflector, and a plugboard in modular C. The host talks to it through a terminal over USB serial.</p>
+            <div class="project-links">
+                <a class="project-link" href="https://github.com/ShreejalBhattarai/Enigma2.0" target="_blank" rel="noopener" aria-label="Enigma 2.0 on GitHub">
+                  <i class="fab fa-github" aria-hidden="true"></i>
+                  <span>GitHub</span>
+                </a>
+            </div>
+          </article>
+
+          <article class="experience-box project-small">
+            <h3><b>Bone-Density Deep Learning</b></h3>
+            <h4>ResNet50 · Medical imaging · August 2024 – January 2026</h4>
+            <p>A ResNet50-based model trained on DXA scans for automated bone density analysis, using data augmentation, L2 regularization, early stopping, and learning-rate scheduling for a limited clinical dataset.</p>
+          </article>
         </div>
 
       </div>

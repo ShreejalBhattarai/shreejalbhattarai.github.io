@@ -793,6 +793,59 @@ a:focus-visible {
   }
 }
 
+.project-problem {
+  margin: 12px 0 14px;
+  color: var(--text-muted);
+}
+
+.project-body li a,
+.project-small p a {
+  text-decoration: underline;
+}
+
+/* Shown until a real photo is added */
+.project-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  aspect-ratio: 4 / 3;
+  border: 2px dashed var(--chip-border);
+  border-radius: 12px;
+  background: var(--chip-bg);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.project-placeholder i {
+  font-size: 2rem;
+}
+
+.ProjectsSection .project-group-title {
+  margin: 36px 0 16px;
+}
+
+.project-small-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 20px;
+}
+
+.project-small {
+  margin-bottom: 0;
+}
+
+.project-small .project-media {
+  margin-bottom: 14px;
+}
+
+.project-small .project-links {
+  margin-top: 14px;
+}
+
 /* Image lightbox */
 .lightbox {
   border: none;
@@ -896,6 +949,10 @@ a:focus-visible {
 }
 
 @media (max-width: 768px) {
+  .hero-full-container .hero-full-wrapper .text-content {
+    transform: none;
+  }
+
   .section {
     padding: 28px 0 40px;
   }
