@@ -337,27 +337,19 @@ a:focus-visible {
   opacity: 1;
 }
 
-/* Wide screens: show portrait photos whole, over a blurred copy */
+/* Wide screens: portrait photos sit side by side in pairs.
+   Keep this media query the same as WIDE_HERO in main.js. */
 @media (min-width: 769px) and (orientation: landscape) {
-  .hero-slide.is-portrait::before,
-  .hero-slide.is-portrait::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: inherit;
+  .hero-slide.is-left {
+    right: 50%;
   }
 
-  .hero-slide.is-portrait::before {
-    inset: -40px;
-    background-size: cover;
-    background-position: center;
-    filter: blur(28px);
+  .hero-slide.is-right {
+    left: 50%;
   }
 
-  .hero-slide.is-portrait::after {
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: 92% 50%;
+  .hero-slide.is-left.is-active + .is-right {
+    opacity: 1;
   }
 }
 

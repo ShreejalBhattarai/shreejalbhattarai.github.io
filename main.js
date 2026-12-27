@@ -38,19 +38,25 @@ function type() {
   }
 }
 
-// Hero background slideshow. Stays on the first image if reduced motion is on.
+// Hero background slideshow. Stays on the first view if reduced motion is on.
+// On wide screens a left portrait brings its right-hand partner with it (style.css),
+// so right-hand slides are skipped and every photo appears once per cycle.
+const WIDE_HERO = "(min-width: 769px) and (orientation: landscape)";
+
 function initHeroSlides() {
   const slides = Array.from(document.querySelectorAll(".hero-slide"));
   const btn = document.getElementById("hero-pause");
   if (slides.length < 2 || !btn) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+  const wide = window.matchMedia(WIDE_HERO);
   const interval = 6000;
   let index = 0;
   let timer = null;
 
+  const isPartner = (i) => wide.matches && slides[i].classList.contains("is-right");
+
   // Load an image before it is shown, so the fade never reveals a blank slide.
-  function load(slide) {
+  function loadOne(slide) {
     if (!slide.dataset.bg) return Promise.resolve();
     const img = new Image();
     img.src = slide.dataset.bg;
@@ -60,16 +66,32 @@ function initHeroSlides() {
     });
   }
 
+  function load(i) {
+    const view = [slides[i]];
+    if (wide.matches && slides[i].classList.contains("is-left")) view.push(slides[i + 1]);
+    return Promise.all(view.map(loadOne));
+  }
+
+  function show(target) {
+    slides[index].classList.remove("is-active");
+    slides[target].classList.add("is-active");
+    index = target;
+  }
+
   function next() {
-    const target = (index + 1) % slides.length;
-    load(slides[target])
+    let target = (index + 1) % slides.length;
+    if (isPartner(target)) target = (target + 1) % slides.length;
+    load(target)
       .then(() => {
-        if (!timer) return;
-        slides[index].classList.remove("is-active");
-        slides[target].classList.add("is-active");
-        index = target;
+        if (timer && !isPartner(target)) show(target);
       })
       .catch(() => { });
+  }
+
+  // Fix the current view after a resize or rotation, and load the first pair.
+  function syncLayout() {
+    if (isPartner(index)) show(index - 1);
+    load(index).catch(() => { });
   }
 
   function setPlaying(on) {
@@ -78,6 +100,10 @@ function initHeroSlides() {
     btn.setAttribute("aria-label", on ? "Pause background slideshow" : "Play background slideshow");
     btn.querySelector("i").className = on ? "fas fa-pause" : "fas fa-play";
   }
+
+  syncLayout();
+  if (wide.addEventListener) wide.addEventListener("change", syncLayout);
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   btn.hidden = false;
   btn.addEventListener("click", () => setPlaying(!timer));
