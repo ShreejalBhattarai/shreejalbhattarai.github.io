@@ -652,23 +652,6 @@ a:focus-visible {
   font-weight: 400;
 }
 
-.work-photo {
-  margin: 14px 0 0;
-  max-width: 280px;
-}
-
-.work-photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 8px;
-}
-
-.work-photo figcaption {
-  margin-top: 6px;
-  font-size: 0.9rem;
-}
-
 .WorkSection h3 a {
   color: inherit;
   text-decoration: underline;
