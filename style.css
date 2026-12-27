@@ -575,6 +575,12 @@ a:focus-visible {
   font-weight: 400;
 }
 
+.WorkSection h3 a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* --- Projects page specific --- */
 .project-header {
   display: flex;
