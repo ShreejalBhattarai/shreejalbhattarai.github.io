@@ -1,0 +1,110 @@
+[
+  {
+    "slug": "brent-kung",
+    "title": "8-bit Brent–Kung Parallel Prefix Adder",
+    "meta": "90 nm CMOS · LTspice · Microwind · Fall 2026",
+    "summary": "My teammates and I designed a 384-transistor adder from the ground up. Its worst-case delay was 227 ps in layout simulation.",
+    "images": {
+      "brentkung-layout.webp": "Microwind physical layout of the 8-bit Brent–Kung adder showing the cell rows and metal interconnects",
+      "brentkung-waveform.webp": "Microwind waveforms for the arithmetic test showing the inputs and sum outputs",
+      "brentkung-delays.webp": "Bar charts comparing LTspice and Microwind propagation delays for each sum output"
+    },
+    "links": [
+      "https://github.com/ShreejalBhattarai/8Bit_BrentKung_Parallel_Prefix_Adder"
+    ]
+  },
+  {
+    "slug": "quantum-devices",
+    "title": "Automated Quantum Device Characterization Platform",
+    "meta": "QCoDeS · Keithley 2400 · AFM · January 2025 – Present",
+    "summary": "I automated electrical measurements with QCoDeS and validated the setup on a MOSFET in preparation for quantum dot experiments.",
+    "images": {
+      "quantum-mosfet-iv.webp": "Log-log plot of measured MOSFET drain current against drain-source voltage for gate voltages from 4.5 to 8 V",
+      "quantum-setup.webp": "Two photos of the bench: a waveform generator on top of a Keithley SourceMeter, and a MOSFET wired on a breadboard"
+    },
+    "links": [
+      "https://github.com/ShreejalBhattarai/QCoDeS-framework-collection-for-characterization-using-kiethley-SMU-",
+      "/QS3_Poster_Revised.pdf"
+    ]
+  },
+  {
+    "slug": "openflexure",
+    "title": "OpenFlexure Automated Microscope",
+    "meta": "Arduino Nano · Perfboard · U-Net · August 2026 – Present",
+    "summary": "I built the motor electronics for a microscope that scans samples and stitches images together to help find flakes of 2D materials.",
+    "images": {
+      "openflexure-microscope.webp": "3D-printed orange and purple OpenFlexure microscope with stepper motors on its stage and a sample on a glass slide above the objective",
+      "openflexure-perfboard.webp": "Hand-soldered perfboard motor driver with an Arduino Nano, three ULN2003AN driver chips, and three white motor connectors"
+    },
+    "links": [
+      "https://openflexure.org/"
+    ]
+  },
+  {
+    "slug": "edgeguard",
+    "title": "EdgeGuard: On-Device Prompt Injection Detection",
+    "meta": "Arduino UNO Q · Python · FastAPI · ONNX · September 2026 – November 2026",
+    "summary": "Our team built a prompt filter that runs on an Arduino UNO Q. It classified prompts in a median of 34.5 ms.",
+    "images": {
+      "edgeguard-demo.webp": "Live EdgeGuard demo on a laptop for a group gathered around the table at Qualcomm",
+      "edgeguard-pipeline.svg": "EdgeGuard pipeline: a prompt goes through the guardrail; injected prompts are blocked with an LED alert, clean prompts reach the on-device LLM",
+      "edgeguard-team.webp": "Group photo of the presenters and Qualcomm hosts in front of a screen"
+    },
+    "links": [
+      "https://github.com/ShreejalBhattarai/edgeguard"
+    ]
+  },
+  {
+    "slug": "matrix-processor",
+    "title": "Matrix Processor",
+    "meta": "SystemVerilog · Vivado · Fall 2025 · In development",
+    "summary": "A 256-bit bus moves a whole 4 × 4 matrix of 16-bit values in a single transfer.",
+    "images": {
+      "matrix-waveform.webp": "Simulation waveform showing the shared data bus, read and write strobes, reset, clock, and address bus over the first 300 nanoseconds"
+    },
+    "links": [
+      "https://github.com/ShreejalBhattarai/MatrixProcessor"
+    ]
+  },
+  {
+    "slug": "dielectric-breakdown",
+    "title": "Dielectric Breakdown Test Fixture",
+    "meta": "Keithley 2450 · Python · July 2026 – Present",
+    "summary": "I developed a stepped-voltage test for thin films and used five bench tests to investigate false triggers.",
+    "images": {},
+    "links": [
+      "https://github.com/ShreejalBhattarai/ResistaMet-GUI"
+    ]
+  },
+  {
+    "slug": "arcade",
+    "title": "Arcade Sound FX Box",
+    "meta": "Raspberry Pi Pico · MicroPython · December 2025 – January 2026",
+    "summary": "Three buttons trigger coin, laser, and explosion sounds, synthesized as PWM square waves with matching LEDs and debounced inputs. It runs standalone on USB power.",
+    "images": {
+      "arcade-box.webp": "Raspberry Pi Pico on a breadboard with three push buttons, LEDs, resistors, and jumper wires"
+    },
+    "links": [
+      "https://github.com/ShreejalBhattarai/Arcade-Sound-FX-Box-Raspberry-Pi-Pico",
+      "https://youtu.be/knK2-xbdAw0"
+    ]
+  },
+  {
+    "slug": "enigma",
+    "title": "Enigma 2.0",
+    "meta": "Raspberry Pi Pico · C · Pico SDK · July 2025 – March 2026",
+    "summary": "A software replica of the Enigma cipher machine, with rotors, a reflector, and a plugboard in modular C. The host talks to it through a terminal over USB serial.",
+    "images": {},
+    "links": [
+      "https://github.com/ShreejalBhattarai/Enigma2.0"
+    ]
+  },
+  {
+    "slug": "bone-density",
+    "title": "Bone-Density Deep Learning",
+    "meta": "ResNet50 · Medical imaging · August 2024 – January 2026",
+    "summary": "A ResNet50-based model trained on DXA scans for automated bone density analysis, using data augmentation, L2 regularization, early stopping, and learning-rate scheduling for a limited clinical dataset.",
+    "images": {},
+    "links": []
+  }
+]

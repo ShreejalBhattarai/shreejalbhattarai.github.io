@@ -1,0 +1,6 @@
+<h2>Datapath and control</h2>
+<p>For this individual computer architecture project, I started with Mark W. Welker’s course code. I designed the matrix ALU and a 16-state execution controller in SystemVerilog. The design includes instruction and main memory, separate integer and matrix ALUs, and operations for matrix arithmetic, transpose and scaling.</p>
+<p>Sharing the bus makes sequencing important. The controller must coordinate the address, read and write strobes, and the unit driving all 256 data lines.</p>
+{0}
+<h2>Verification in progress</h2>
+<p>I used the course testbench in Vivado to check bus activity. Matrix result readback and branch instructions are still in progress. My next step is a self-checking testbench that compares results against expected values.</p>

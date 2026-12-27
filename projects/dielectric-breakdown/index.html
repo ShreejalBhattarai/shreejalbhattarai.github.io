@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dielectric Breakdown Test Fixture — Shreejal Bhattarai</title>
+<meta name="description" content="I developed a stepped-voltage test for thin films and used five bench tests to investigate false triggers.">
+<meta property="og:title" content="Dielectric Breakdown Test Fixture — Shreejal Bhattarai">
+<meta property="og:description" content="I developed a stepped-voltage test for thin films and used five bench tests to investigate false triggers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shreejalbhattarai.github.io/projects/dielectric-breakdown/">
+<meta property="og:image" content="https://shreejalbhattarai.github.io/photos/hero/wafer-probe.webp">
+<link rel="canonical" href="https://shreejalbhattarai.github.io/projects/dielectric-breakdown/">
+<link rel="icon" href="/photos/favicon.png">
+<script src="/main.js"></script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="brand" href="/">Shreejal Bhattarai</a>
+<nav aria-label="Main"><a href="/research/">Research</a><a href="/projects/" aria-current="location">Projects</a><a href="/experience/">Experience</a><a href="/education/">Education</a><a href="/ShreejalBhattarai_Resume.pdf">Resume ↗</a></nav>
+<button id="theme" hidden aria-label="Dark mode" aria-pressed="false">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+<path d="M21 14A9 9 0 0 1 10 3a8 8 0 0 0 11 11Z"/>
+<g><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
+</svg></button>
+</header>
+<main id="main"><article><a href="/projects/">← All projects</a>
+<h1>Dielectric Breakdown Test Fixture</h1><small>Keithley 2450 · Python · July 2026 – Present</small><p class="lead">I developed a stepped-voltage test for thin films and used five bench tests to investigate false triggers.</p><div class="links"><a href="https://github.com/ShreejalBhattarai/ResistaMet-GUI">GitHub ↗</a></div>
+<h2>Measuring thin films</h2>
+<p>Working with the Texas Institute for Microelectronics, I linked a mercury probe station and LCR meter to a Keithley 2450 in SCPI2400 mode. I defined the test method, directed implementation and tested the new breakdown mode for Brenden Ferland’s <a href="https://github.com/PEEKPerformer/ResistaMet-GUI">ResistaMet-GUI</a> using Python and GPIB.</p>
+<h2>When should the sweep stop?</h2>
+<p>Five bench tests exposed false triggers from noise and discharge current, along with instrument compliance errors. A single high reading was an unreliable stopping condition.</p>
+<p>The routine steps the voltage until consecutive readings exceed a leakage threshold. It then holds the voltage, averages the readings and saves the measurements and metadata to CSV. The reported voltage marks the leakage threshold. Establishing whether the film has physically broken down requires further interpretation.</p>
+<p><a href="/projects/">← All projects</a></p></article></main>
+<footer><span>© Shreejal Bhattarai 2026</span><a href="mailto:shreejalbhattarai13@gmail.com">shreejalbhattarai13@gmail.com</a></footer>
+<dialog aria-label="Enlarged image"><button autofocus>Close ×</button><div></div></dialog>
+</body>
+</html>

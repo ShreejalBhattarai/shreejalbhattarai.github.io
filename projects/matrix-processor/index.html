@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrix Processor — Shreejal Bhattarai</title>
+<meta name="description" content="A 256-bit bus moves a whole 4 × 4 matrix of 16-bit values in a single transfer.">
+<meta property="og:title" content="Matrix Processor — Shreejal Bhattarai">
+<meta property="og:description" content="A 256-bit bus moves a whole 4 × 4 matrix of 16-bit values in a single transfer.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shreejalbhattarai.github.io/projects/matrix-processor/">
+<meta property="og:image" content="https://shreejalbhattarai.github.io/photos/projects/matrix-waveform.webp">
+<link rel="canonical" href="https://shreejalbhattarai.github.io/projects/matrix-processor/">
+<link rel="icon" href="/photos/favicon.png">
+<script src="/main.js"></script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="brand" href="/">Shreejal Bhattarai</a>
+<nav aria-label="Main"><a href="/research/">Research</a><a href="/projects/" aria-current="location">Projects</a><a href="/experience/">Experience</a><a href="/education/">Education</a><a href="/ShreejalBhattarai_Resume.pdf">Resume ↗</a></nav>
+<button id="theme" hidden aria-label="Dark mode" aria-pressed="false">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+<path d="M21 14A9 9 0 0 1 10 3a8 8 0 0 0 11 11Z"/>
+<g><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
+</svg></button>
+</header>
+<main id="main"><article><a href="/projects/">← All projects</a>
+<h1>Matrix Processor</h1><small>SystemVerilog · Vivado · Fall 2025 · In development</small><p class="lead">A 256-bit bus moves a whole 4 × 4 matrix of 16-bit values in a single transfer.</p><div class="links"><a href="https://github.com/ShreejalBhattarai/MatrixProcessor">GitHub ↗</a></div>
+<h2>Datapath and control</h2>
+<p>For this individual computer architecture project, I started with Mark W. Welker’s course code. I designed the matrix ALU and a 16-state execution controller in SystemVerilog. The design includes instruction and main memory, separate integer and matrix ALUs, and operations for matrix arithmetic, transpose and scaling.</p>
+<p>Sharing the bus makes sequencing important. The controller must coordinate the address, read and write strobes, and the unit driving all 256 data lines.</p>
+<figure><a class="zoom" href="/photos/projects/matrix-waveform.webp" aria-label="Enlarge image: Simulation waveform showing the shared data bus, read and write strobes, reset, clock, and address bus over the first 300 nanoseconds"><img loading="lazy" src="/photos/projects/matrix-waveform.webp" srcset="/thumbs/matrix-waveform.webp 680w, /photos/projects/matrix-waveform.webp 1500w" sizes="(max-width: 760px) 90vw, 740px" width="1500" height="209" alt="Simulation waveform showing the shared data bus, read and write strobes, reset, clock, and address bus over the first 300 nanoseconds"></a><figcaption>Simulation waveform showing the shared data bus, read and write strobes, reset, clock, and address bus over the first 300 nanoseconds</figcaption></figure>
+<h2>Verification in progress</h2>
+<p>I used the course testbench in Vivado to check bus activity. Matrix result readback and branch instructions are still in progress. My next step is a self-checking testbench that compares results against expected values.</p>
+<p><a href="/projects/">← All projects</a></p></article></main>
+<footer><span>© Shreejal Bhattarai 2026</span><a href="mailto:shreejalbhattarai13@gmail.com">shreejalbhattarai13@gmail.com</a></footer>
+<dialog aria-label="Enlarged image"><button autofocus>Close ×</button><div></div></dialog>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shreejalbhattarai.github.io/sitemap.xml

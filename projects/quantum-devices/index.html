@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automated Quantum Device Characterization Platform — Shreejal Bhattarai</title>
+<meta name="description" content="I automated electrical measurements with QCoDeS and validated the setup on a MOSFET in preparation for quantum dot experiments.">
+<meta property="og:title" content="Automated Quantum Device Characterization Platform — Shreejal Bhattarai">
+<meta property="og:description" content="I automated electrical measurements with QCoDeS and validated the setup on a MOSFET in preparation for quantum dot experiments.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shreejalbhattarai.github.io/projects/quantum-devices/">
+<meta property="og:image" content="https://shreejalbhattarai.github.io/photos/projects/quantum-mosfet-iv.webp">
+<link rel="canonical" href="https://shreejalbhattarai.github.io/projects/quantum-devices/">
+<link rel="icon" href="/photos/favicon.png">
+<script src="/main.js"></script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="brand" href="/">Shreejal Bhattarai</a>
+<nav aria-label="Main"><a href="/research/">Research</a><a href="/projects/" aria-current="location">Projects</a><a href="/experience/">Experience</a><a href="/education/">Education</a><a href="/ShreejalBhattarai_Resume.pdf">Resume ↗</a></nav>
+<button id="theme" hidden aria-label="Dark mode" aria-pressed="false">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+<path d="M21 14A9 9 0 0 1 10 3a8 8 0 0 0 11 11Z"/>
+<g><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
+</svg></button>
+</header>
+<main id="main"><article><a href="/projects/">← All projects</a>
+<h1>Automated Quantum Device Characterization Platform</h1><small>QCoDeS · Keithley 2400 · AFM · January 2025 – Present</small><p class="lead">I automated electrical measurements with QCoDeS and validated the setup on a MOSFET in preparation for quantum dot experiments.</p><div class="links"><a href="https://github.com/ShreejalBhattarai/QCoDeS-framework-collection-for-characterization-using-kiethley-SMU-">GitHub ↗</a><a href="/QS3_Poster_Revised.pdf">QS3 poster (PDF) ↗</a></div>
+<h2>A repeatable sweep</h2>
+<p>In the Miyahara Group, I’m building a platform for cryogenic transport measurements on quantum dots. A single curve only tells part of the story. I need to repeat the same voltage sweep at different gate biases and compare the resulting currents.</p>
+<p>I wrote the control sequence in Python using QCoDeS. A Rigol waveform generator sets the gate bias while a Keithley 2400 SourceMeter sweeps the drain-source voltage and reads current.</p>
+<figure><a class="zoom" href="/photos/projects/quantum-setup.webp" aria-label="Enlarge image: Two photos of the bench: a waveform generator on top of a Keithley SourceMeter, and a MOSFET wired on a breadboard"><img loading="lazy" src="/photos/projects/quantum-setup.webp" srcset="/thumbs/quantum-setup.webp 680w, /photos/projects/quantum-setup.webp 1100w" sizes="(max-width: 760px) 90vw, 740px" width="1100" height="1126" alt="Two photos of the bench: a waveform generator on top of a Keithley SourceMeter, and a MOSFET wired on a breadboard"></a><figcaption>Two photos of the bench: a waveform generator on top of a Keithley SourceMeter, and a MOSFET wired on a breadboard</figcaption></figure>
+<h2>Bench validation</h2>
+<p>I tested the sequence with an IRF510 MOSFET at gate voltages from 4.5 to 8 V. The flat portions at the top of the measured curves reflect the 1 A instrument limit. They can’t be used to infer the device’s current beyond that limit.</p>
+<figure><a class="zoom" href="/photos/projects/quantum-mosfet-iv.webp" aria-label="Enlarge image: Log-log plot of measured MOSFET drain current against drain-source voltage for gate voltages from 4.5 to 8 V"><img loading="lazy" src="/photos/projects/quantum-mosfet-iv.webp" srcset="/thumbs/quantum-mosfet-iv.webp 680w, /photos/projects/quantum-mosfet-iv.webp 1400w" sizes="(max-width: 760px) 90vw, 740px" width="1400" height="711" alt="Log-log plot of measured MOSFET drain current against drain-source voltage for gate voltages from 4.5 to 8 V"></a><figcaption>Log-log plot of measured MOSFET drain current against drain-source voltage for gate voltages from 4.5 to 8 V</figcaption></figure>
+<h2>Device fabrication and next steps</h2>
+<p>I’ve fabricated more than ten devices using dry transfer to stack graphene and hexagonal boron nitride (hBN). I used optical lithography and thermal scanning probe patterning, mapped surface topography with AFM and studied transport with Hall-voltage and source-measure measurements.</p>
+<p>I presented the measurement platform at Rice University’s Quantum Student Success Summit. Applying the workflow to quantum dot devices is ongoing work.</p>
+<p><a href="/projects/">← All projects</a></p></article></main>
+<footer><span>© Shreejal Bhattarai 2026</span><a href="mailto:shreejalbhattarai13@gmail.com">shreejalbhattarai13@gmail.com</a></footer>
+<dialog aria-label="Enlarged image"><button autofocus>Close ×</button><div></div></dialog>
+</body>
+</html>

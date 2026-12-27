@@ -1,0 +1,10 @@
+<h2>From logic to layout</h2>
+<p>In a ripple-carry adder, each bit waits for the carry from the previous bit. A Brent–Kung tree combines groups of bits in parallel, reducing the carry depth from O(n) to O(log n). Black cells compute group generate and propagate signals. Gray cells compute just the generate signal where that’s all the next stage needs.</p>
+<p>Avash Aryal, Alok Parajuli and I took the design from transistor schematics to a full 90 nm CMOS layout. We built a library of inverters, NAND, NOR, AND and OR gates, checked the cells against the design rules and routed the prefix network in Microwind.</p>
+{0}
+<h2>Two tests at 1.0 V</h2>
+<p>First we checked a known sum, 69 + 67 = 136. The layout simulation drew <strong>98.95 µW</strong> during this arithmetic test.</p>
+{1}
+<p>For timing, we held one operand at 1 and switched the other from 254 to 255 and back. Changing only the least significant input takes the result from 255 to 256, toggling every sum bit and the carry-out. That gave us a common reference for rising and falling delays. Layout power in this test was <strong>0.128 mW</strong>.</p>
+{2}
+<p>The longest individual delay was <strong>198.75 ps (about 199 ps)</strong> in LTspice and <strong>227 ps</strong> in Microwind. Both are simulation results. The complete layout occupies <strong>2,648 µm²</strong>. Routing took much of our available time, so the next improvement would be to rearrange the cells to reduce unused area.</p>

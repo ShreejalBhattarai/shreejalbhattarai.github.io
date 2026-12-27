@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EdgeGuard: On-Device Prompt Injection Detection — Shreejal Bhattarai</title>
+<meta name="description" content="Our team built a prompt filter that runs on an Arduino UNO Q. It classified prompts in a median of 34.5 ms.">
+<meta property="og:title" content="EdgeGuard: On-Device Prompt Injection Detection — Shreejal Bhattarai">
+<meta property="og:description" content="Our team built a prompt filter that runs on an Arduino UNO Q. It classified prompts in a median of 34.5 ms.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shreejalbhattarai.github.io/projects/edgeguard/">
+<meta property="og:image" content="https://shreejalbhattarai.github.io/photos/projects/edgeguard-demo.webp">
+<link rel="canonical" href="https://shreejalbhattarai.github.io/projects/edgeguard/">
+<link rel="icon" href="/photos/favicon.png">
+<script src="/main.js"></script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="brand" href="/">Shreejal Bhattarai</a>
+<nav aria-label="Main"><a href="/research/">Research</a><a href="/projects/" aria-current="location">Projects</a><a href="/experience/">Experience</a><a href="/education/">Education</a><a href="/ShreejalBhattarai_Resume.pdf">Resume ↗</a></nav>
+<button id="theme" hidden aria-label="Dark mode" aria-pressed="false">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+<path d="M21 14A9 9 0 0 1 10 3a8 8 0 0 0 11 11Z"/>
+<g><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
+</svg></button>
+</header>
+<main id="main"><article><a href="/projects/">← All projects</a>
+<h1>EdgeGuard: On-Device Prompt Injection Detection</h1><small>Arduino UNO Q · Python · FastAPI · ONNX · September 2026 – November 2026</small><p class="lead">Our team built a prompt filter that runs on an Arduino UNO Q. It classified prompts in a median of 34.5 ms.</p><div class="links"><a href="https://github.com/ShreejalBhattarai/edgeguard">GitHub ↗</a></div>
+<h2>Before inference</h2>
+<p>Our IEEE Computer Society Career Catalyst team wanted to screen prompts locally before they reached a small language model. We combined regular expressions with a machine learning classifier on the Arduino UNO Q. A flagged prompt triggers an LED alert. Accepted prompts continue to the model.</p>
+<figure><a class="zoom" href="/photos/projects/edgeguard-pipeline.svg" aria-label="Enlarge image: EdgeGuard pipeline: a prompt goes through the guardrail; injected prompts are blocked with an LED alert, clean prompts reach the on-device LLM"><img loading="lazy" src="/photos/projects/edgeguard-pipeline.svg" width="640" height="420" alt="EdgeGuard pipeline: a prompt goes through the guardrail; injected prompts are blocked with an LED alert, clean prompts reach the on-device LLM"></a><figcaption>EdgeGuard pipeline: a prompt goes through the guardrail; injected prompts are blocked with an LED alert, clean prompts reach the on-device LLM</figcaption></figure>
+<h2>My contribution</h2>
+<p>I trained a MiniLM classifier and built the Whisper voice input, including automatic microphone selection. I connected spoken and typed commands to camera actions and served the latest photos in the dashboard. The team’s software used Python, FastAPI, ONNX and a CI/CD pipeline.</p>
+<p>The 34.5 ms median covers prompt classification only. Voice transcription and response generation add time to the full interaction.</p>
+<figure><a class="zoom" href="/photos/projects/edgeguard-demo.webp" aria-label="Enlarge image: Live EdgeGuard demo on a laptop for a group gathered around the table at Qualcomm"><img loading="lazy" src="/photos/projects/edgeguard-demo.webp" srcset="/thumbs/edgeguard-demo.webp 680w, /photos/projects/edgeguard-demo.webp 1400w" sizes="(max-width: 760px) 90vw, 740px" width="1400" height="788" alt="Live EdgeGuard demo on a laptop for a group gathered around the table at Qualcomm"></a><figcaption>Live EdgeGuard demo on a laptop for a group gathered around the table at Qualcomm</figcaption></figure>
+<h2>San Diego · November 2026</h2>
+<p>Akhil, Cameryn and I demonstrated EdgeGuard live at Qualcomm.</p>
+<figure><a class="zoom" href="/photos/projects/edgeguard-team.webp" aria-label="Enlarge image: Group photo of the presenters and Qualcomm hosts in front of a screen"><img loading="lazy" src="/photos/projects/edgeguard-team.webp" srcset="/thumbs/edgeguard-team.webp 680w, /photos/projects/edgeguard-team.webp 1182w" sizes="(max-width: 760px) 90vw, 740px" width="1182" height="666" alt="Group photo of the presenters and Qualcomm hosts in front of a screen"></a><figcaption>Group photo of the presenters and Qualcomm hosts in front of a screen</figcaption></figure>
+<p><a href="/projects/">← All projects</a></p></article></main>
+<footer><span>© Shreejal Bhattarai 2026</span><a href="mailto:shreejalbhattarai13@gmail.com">shreejalbhattarai13@gmail.com</a></footer>
+<dialog aria-label="Enlarged image"><button autofocus>Close ×</button><div></div></dialog>
+</body>
+</html>

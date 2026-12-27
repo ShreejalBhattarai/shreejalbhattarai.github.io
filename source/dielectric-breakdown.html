@@ -1,0 +1,5 @@
+<h2>Measuring thin films</h2>
+<p>Working with the Texas Institute for Microelectronics, I linked a mercury probe station and LCR meter to a Keithley 2450 in SCPI2400 mode. I defined the test method, directed implementation and tested the new breakdown mode for Brenden Ferland’s <a href="https://github.com/PEEKPerformer/ResistaMet-GUI">ResistaMet-GUI</a> using Python and GPIB.</p>
+<h2>When should the sweep stop?</h2>
+<p>Five bench tests exposed false triggers from noise and discharge current, along with instrument compliance errors. A single high reading was an unreliable stopping condition.</p>
+<p>The routine steps the voltage until consecutive readings exceed a leakage threshold. It then holds the voltage, averages the readings and saves the measurements and metadata to CSV. The reported voltage marks the leakage threshold. Establishing whether the film has physically broken down requires further interpretation.</p>
