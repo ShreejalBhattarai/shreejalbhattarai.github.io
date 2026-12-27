@@ -126,15 +126,30 @@
         </article>
 
         <article class="experience-box project-card has-media">
-          <!-- Placeholder: replace this <figure> with a .project-media-main button and <img> (see the cards above and below). Expected photo: photos/projects/openflexure-perfboard.webp -->
           <div class="project-media">
             <figure class="project-figure">
-              <div class="project-placeholder">
-                <i class="fas fa-image" aria-hidden="true"></i>
-                <span>Photo coming soon</span>
-              </div>
-              <figcaption>Perfboard motor driver</figcaption>
+              <button type="button" class="project-media-main" aria-label="Enlarge image">
+                <img src="photos/projects/openflexure-perfboard.webp" width="1152" height="864"
+                  alt="Hand-soldered perfboard motor driver with an Arduino Nano, three ULN2003AN driver chips, and three white motor connectors">
+              </button>
+              <figcaption>Custom perfboard motor driver: Arduino Nano and three ULN2003AN drivers</figcaption>
             </figure>
+            <div class="project-thumbs" role="group" aria-label="OpenFlexure microscope images">
+              <button type="button" class="project-thumb is-active" aria-pressed="true"
+                data-src="photos/projects/openflexure-perfboard.webp" data-width="1152" data-height="864"
+                data-alt="Hand-soldered perfboard motor driver with an Arduino Nano, three ULN2003AN driver chips, and three white motor connectors"
+                data-caption="Custom perfboard motor driver: Arduino Nano and three ULN2003AN drivers">
+                <img src="photos/projects/openflexure-perfboard.webp" alt="" loading="lazy">
+                <span class="sr-only">Show motor driver</span>
+              </button>
+              <button type="button" class="project-thumb" aria-pressed="false"
+                data-src="photos/projects/openflexure-microscope.webp" data-width="1400" data-height="1050"
+                data-alt="3D-printed orange and purple OpenFlexure microscope with stepper motors on its stage and a sample on a glass slide above the objective"
+                data-caption="The motorized microscope with a sample on the stage">
+                <img src="photos/projects/openflexure-microscope.webp" alt="" loading="lazy">
+                <span class="sr-only">Show microscope</span>
+              </button>
+            </div>
           </div>
 
           <div class="project-body">
@@ -160,7 +175,7 @@
               <span class="project-tag">2D Materials</span>
             </div>
             <ul>
-              <li>Designed and hand-built a custom motor-driver circuit on perfboard around an Arduino Nano to drive the stage.</li>
+              <li>Designed and hand-soldered a custom motor-driver board on perfboard, with an Arduino Nano and three ULN2003AN driver chips running the stage’s stepper motors.</li>
               <li>Developing a U-Net model that detects 2D-material flakes in microscope images, now in training.</li>
               <li>Customized the open-source <a href="https://openflexure.org/" target="_blank" rel="noopener">OpenFlexure</a> platform around my own drive electronics, with motorized stage control, imaging, and image stitching all working together on its software.</li>
             </ul>
