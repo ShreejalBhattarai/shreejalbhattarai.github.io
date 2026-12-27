@@ -34,8 +34,7 @@
           <li><a href="education.html">02 : Education</a></li>
           <li><a href="work.html">03 : Work</a></li>
           <li><a href="projects.html">04 : Projects</a></li>
-          <li><a href="life.html">05 : Life</a></li>
-          <li><a href="ShreejalBhattarai_Resume.pdf" target="_blank" rel="noopener">06 : Resume</a></li>
+          <li><a href="ShreejalBhattarai_Resume.pdf" target="_blank" rel="noopener">05 : Resume</a></li>
         </ul>
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light / dark theme">
           <i class="fas fa-moon icon-moon" aria-hidden="true"></i>
@@ -46,16 +45,26 @@
   </header>
 
   <main class="page-main">
-    <div class="hero-full-container background-image-container white-text-container" style="background-image: url('photos/cover.webp')" aria-label="Introduction">
+    <div class="hero-full-container background-image-container white-text-container" style="background-image: url('photos/cover.webp')" role="region" aria-label="Introduction">
+      <div class="hero-slides" aria-hidden="true">
+        <div class="hero-slide is-active" style="background-image: url('photos/cover.webp')"></div>
+        <div class="hero-slide" data-bg="photos/hero/microscope.webp"></div>
+        <div class="hero-slide" data-bg="photos/hero/quantum-bench.webp"></div>
+        <div class="hero-slide" data-bg="photos/hero/motor-driver.webp"></div>
+      </div>
       <div class="container">
         <div class="hero-full-wrapper">
           <div class="text-content">
             <h1>Hello, I am <br>
               <span id="typed-text"></span>
             </h1>
+            <p class="hero-note">Looking for research and internship opportunities</p>
           </div>
         </div>
       </div>
+      <button type="button" class="hero-pause" id="hero-pause" aria-label="Pause background slideshow" hidden>
+        <i class="fas fa-pause" aria-hidden="true"></i>
+      </button>
     </div>
 
     <div class="container">

@@ -310,6 +310,67 @@ a:focus-visible {
   transform: translateX(20px);
 }
 
+.hero-full-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-full-container > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-slides,
+.hero-slide {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-slide {
+  background-size: cover;
+  background-position: 65% 50%;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+}
+
+/* Darkens the photos so the white text stays readable */
+.hero-slides::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.hero-full-container .hero-note {
+  margin: 14px 0 0;
+  padding: 0 12px;
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  font-weight: 500;
+}
+
+.hero-pause {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.hero-pause:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
 .background-image-container {
   background-size: cover;
   background-repeat: no-repeat;
@@ -912,48 +973,6 @@ a:focus-visible {
   }
 }
 
-/* Life album */
-.album-empty {
-  color: var(--text-muted);
-  font-size: 0.95rem;
-}
-
-.pictures {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 30px;
-  padding: 20px 0 40px;
-}
-
-.photos {
-  width: 320px;
-  border: 2px solid var(--card-border);
-  border-radius: 30px;
-  overflow: hidden;
-  box-shadow: var(--card-shadow);
-  transition: transform 0.3s ease, background-color 0.25s ease, border-color 0.25s ease;
-  text-align: center;
-  background: var(--card-bg);
-}
-
-.photos:hover {
-  transform: translateY(-5px);
-}
-
-.photos img {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  border-bottom: 1px solid var(--divider);
-}
-
-.photos p {
-  padding: 10px;
-  font-size: 1rem;
-  color: var(--text);
-}
-
 @media (max-width: 768px) {
   .hero-full-container .hero-full-wrapper .text-content {
     transform: none;
@@ -970,11 +989,6 @@ a:focus-visible {
 
   .education-degree-body {
     text-align: left;
-  }
-
-  .photos {
-    width: 100%;
-    max-width: 360px;
   }
 
   .page-title {
