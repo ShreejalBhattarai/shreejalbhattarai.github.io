@@ -20,7 +20,7 @@ def write(path, content):
     out.write_text(content, encoding='utf8')
 
 
-def page(path, name, description, body, cover='/photos/hero/ieee-fair.webp'):
+def page(path, name, description, body, cover='/photos/hero/qualcomm-audience.webp'):
     url = origin + path
     canonical = '<meta name="robots" content="noindex">'
     if path != '/404.html':
@@ -33,8 +33,11 @@ def page(path, name, description, body, cover='/photos/hero/ieee-fair.webp'):
             ' aria-current="location"' if path.startswith(route) else '')
         menu += f'<a href="{route}"{active}>{label}</a>'
     title = name + ' — Shreejal Bhattarai' if name else 'Shreejal Bhattarai — Electrical Engineering'
+    lightbox = ''
+    if 'class="zoom"' in body:
+        lightbox = '<dialog aria-label="Enlarged image"><button autofocus>Close ×</button><div></div></dialog>'
     html = read('page.html').format(title=escape(title), description=escape(description),
-        url=url, origin=origin, cover=cover, canonical=canonical, menu=menu, body=body)
+        url=url, origin=origin, cover=cover, canonical=canonical, menu=menu, body=body, lightbox=lightbox)
     write(path[1:] + ('index.html' if path.endswith('/') else ''), html)
 
 
@@ -66,9 +69,9 @@ hero = {
 }
 sizes = json.loads(read('sizes.json'))
 photos = {key:figure(f, alt) for key,(f,alt) in zip(['rice','cleanroom','probe','chips'],hero.items())}
-projects = json.loads(read('projects.json'))
-rows = []
-for p in projects:
+
+
+def project_row(p):
     slug, title, meta, summary = (p[k] for k in ('slug','title','meta','summary'))
     path = f'/projects/{slug}/'
     links = ''
@@ -76,11 +79,11 @@ for p in projects:
         label = next((v for k,v in [('youtu.be','Demo video'),('openflexure.org','OpenFlexure'),
             ('.pdf','QS3 poster (PDF)')] if k in link), 'GitHub')
         links += f'<a href="{link}">{label} ↗</a>'
-    images = p['images']
+    images = p.get('images', {})
     text = f'<small>{meta}</small>'
     article = source / (slug + '.html')
     if article.exists():
-        details = read(article.name).format(*(figure(f,a) for f,a in images.items()))
+        details = read(article.name).format(*(figure(f,a) for f,a in images.items()), **photos)
         cover = '/photos/projects/' + next(iter(images)) if images else '/photos/hero/wafer-probe.webp'
         page(path,title,summary,f'''<article><a href="/projects/">← All projects</a>
 <h1>{title}</h1>{text}<p class="lead">{summary}</p><div class="links">{links}</div>
@@ -91,11 +94,27 @@ for p in projects:
     if images:
         file = next(iter(images))
         media = f'<a class="preview {slug}" aria-label="View {escape(p["title"])}" href="{path}">{image(file,"",True)}</a>' if article.exists() else figure(file, images[file])
-    rows.append(f'<section class="row">{media}<div>{text}<h2>{title}</h2><p>{summary}</p>{links}</div></section>')
+    row_class = 'row illustrated' if media else 'row'
+    return f'''<section class="{row_class}">
+{media}<div>{text}<h3>{title}</h3><p>{summary}</p>{links}</div>
+</section>'''
+
+
+selected = []
+other = []
+for project in json.loads(read('projects.json')):
+    group = selected if project.get('selected') else other
+    group.append(project_row(project))
+featured = '\n'.join(selected)
+remaining = '\n'.join(other)
 page('/', '', 'Electrical engineering at Texas State University. Digital IC design, quantum nanoelectronics and scientific instrumentation.',
-     read('home.html').format(selected=''.join(rows[:4]).replace('<h2>', '<h3>').replace('</h2>', '</h3>')))
+     read('home.html').format(selected=featured))
 page('/projects/', 'Projects', 'Circuit layouts, laboratory instruments, embedded systems and machine learning projects.',
-     '<h1>Projects</h1>' + ''.join(rows))
+     f'''<h1>Projects</h1>
+<h2 class="project-group" id="selected-projects">Selected work</h2>
+{featured}
+<h2 class="project-group" id="other-projects">Other projects</h2>
+{remaining}''')
 page('/research/', 'Research', 'Quantum device characterization, fabrication, optical microscopy and medical imaging at Texas State.',
      read('research.html').format(**photos))
 page('/education/', 'Education', 'Texas State Honors College coursework, scholarships, awards and conferences.',
@@ -103,13 +122,13 @@ page('/education/', 'Education', 'Texas State Honors College coursework, scholar
 
 roles = json.loads(read('roles.json'))
 body = '<h1>Experience</h1><p class="lead">Texas State University · San Marcos, Texas</p>'
-for label, indexes in [('Engineering and research',[0,1,2]), ('Teaching and mentorship',[7,6]), ('Leadership and service',[3,4,5])]:
+for label, entries in roles.items():
     body += f'<section><h2>{label}</h2>'
-    for i in indexes:
-        role = roles[i]
+    for role in entries:
         notes = ''.join(f'<li>{note}</li>' for note in role['notes'])
-        body += f'''<div class="role"><small>{role['date']}</small>
-<div><h3>{role['title']}</h3>{'<ul>'+notes+'</ul>' if notes else ''}</div></div>'''
+        body += f'''<div class="role">
+<h3>{role['title']}</h3><small>{role['date']}</small>
+{'<ul>'+notes+'</ul>' if notes else ''}</div>'''
     body += '</section>'
 page('/experience/', 'Experience', 'Engineering, undergraduate research, physics instruction, mentoring and IEEE leadership.', body + '<p>My outreach also includes the Julia Robinson Mathematics Festival, CIMA K–12 mentorship and Senior Design Day.</p>' + read('skills.html'))
 page('/404.html','Page not found','This page could not be found.',

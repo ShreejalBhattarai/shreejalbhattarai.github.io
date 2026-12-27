@@ -1,70 +1,68 @@
-[
-  {
-    "title": "Student Engineer and Trainer – <a href=\"https://cro.txst.edu/\">Core Research Operations</a>",
-    "date": "May 2026 – Present",
-    "notes": [
-      "Trained 30+ researchers on semiconductor fabrication and characterization equipment.",
-      "Operate and maintain an automated semiconductor wafer probing instrument for coursework and research, supporting data collection and verification for multiple projects.",
-      "Author and revise Standard Operating Procedures for laboratory instruments including the Cronus automated wafer probing station, ezHEMS carrier concentration measurement, PPMS, and VSM.",
-      "Track maintenance issues and manage equipment downtime to minimize disruptions."
-    ]
-  },
-  {
-    "title": "Undergraduate Research Assistant – <a href=\"https://www.cose.txst.edu/prem.html\">NSF PREM CIMA</a>, <a href=\"https://miyahara.wp.txstate.edu/\">Quantum/Nanoelectronics Lab (Miyahara Group)</a>",
-    "date": "January 2025 – Present",
-    "notes": [
-      "Built an automated electrical characterization pipeline in Python and QCoDeS with a Keithley 2400 SourceMeter and a waveform generator for gate bias, and validated it with MOSFET I–V sweeps.",
-      "Fabricated 10+ heterostructure devices by stacking with hexagonal boron nitride (hBN).",
-      "Mapped device topography with Atomic Force Microscopy (AFM) and characterized carrier transport using Hall-voltage and SMU measurements.",
-      "Presented the measurement platform at the Rice University Quantum Student Success Summit."
-    ]
-  },
-  {
-    "title": "Undergraduate Researcher – Medical Imaging &amp; Machine Learning",
-    "date": "August 2024 – January 2026",
-    "notes": [
-      "Developed a ResNet50-based deep learning model trained on DXA scans for automated bone density analysis.",
-      "Implemented data augmentation, L2 regularization, early stopping, and learning-rate scheduling to improve model robustness on limited clinical datasets."
-    ]
-  },
-  {
-    "title": "Chapter President – IEEE Computer Society",
-    "date": "November 2026 – Present",
-    "notes": []
-  },
-  {
-    "title": "Career Catalyst Scholar – <a href=\"https://www.computer.org/publications/tech-news/insider-membership-news/2026-career-catalyst-recipients\">IEEE Computer Society</a>",
-    "date": "2026",
-    "notes": [
-      "One of 15 scholars selected nationwide. Presented EdgeGuard with my team at Qualcomm in San Diego."
-    ]
-  },
-  {
-    "title": "Secretary – <a href=\"https://ieeetxst.org/\">IEEE Texas State University Student Chapter</a>",
-    "date": "May 2025 – May 2026",
-    "notes": [
-      "Helped raise $10,000+ for a 200+ member student organization by presenting to the IEEE Central Texas Section.",
-      "Managed administrative operations, meeting records, and internal communications.",
-      "Led 30+ officers and interns in coordinating 25+ site visits and talks, alongside workshops and mentoring sessions.",
-      "Organized STEM outreach programs for K–12 students, including support for the Destination Imagination competition."
-    ]
-  },
-  {
-    "title": "Undergraduate Teaching Assistant – <a href=\"https://www.txst.edu/physics.html\">Physics Department</a>",
-    "date": "August 2024 – May 2026",
-    "notes": [
-      "Supported laboratory instruction across multiple physics lab sections involving instrumentation and experimental data analysis.",
-      "Guided students in data acquisition and analysis using LabVIEW, LoggerPro, Python, and MATLAB.",
-      "Developed real-time sensor visualization tools and automated analysis workflows for the labs."
-    ]
-  },
-  {
-    "title": "Mentor &amp; Supplemental Instruction Leader – <a href=\"https://www.txst.edu/slac.html\">Student Learning Assistance Center (SLAC)</a>",
-    "date": "August 2024 – Present",
-    "notes": [
-      "Lead collaborative problem-solving sessions in differential equations, and mentor first-year engineering students in mathematics, physics, and circuits.",
-      "Design structured review sessions and interactive learning activities.",
-      "Provide guidance on academic planning, time management, and professional development."
-    ]
-  }
-]
+{
+  "Engineering and research": [
+    {
+      "title": "Student Engineer and Trainer – <a href=\"https://cro.txst.edu/\">Core Research Operations</a>",
+      "date": "May 2026 – Present",
+      "notes": [
+        "Trained 30+ researchers on semiconductor fabrication and characterization equipment.",
+        "Operate and maintain an automated semiconductor wafer probing instrument for coursework and research, supporting data collection and verification for multiple projects.",
+        "Author and revise Standard Operating Procedures for laboratory instruments including the Cronus automated wafer probing station, ezHEMS carrier concentration measurement, PPMS, and VSM.",
+        "Track maintenance issues and manage equipment downtime to minimize disruptions."
+      ]
+    },
+    {
+      "title": "Undergraduate Research Assistant – <a href=\"https://www.cose.txst.edu/prem.html\">NSF PREM CIMA</a>, <a href=\"https://miyahara.wp.txstate.edu/\">Quantum/Nanoelectronics Lab (Miyahara Group)</a>",
+      "date": "January 2025 – Present",
+      "notes": [
+        "Built an automated electrical characterization pipeline in Python and QCoDeS with a Keithley 2400 SourceMeter and a waveform generator for gate bias, and validated it with MOSFET I–V sweeps.",
+        "Fabricated 10+ heterostructure devices by stacking with hexagonal boron nitride (hBN).",
+        "Mapped device topography with Atomic Force Microscopy (AFM) and characterized carrier transport using Hall-voltage and SMU measurements.",
+        "Presented the measurement platform at the Rice University Quantum Student Success Summit."
+      ]
+    }
+  ],
+  "Teaching and mentorship": [
+    {
+      "title": "Mentor &amp; Supplemental Instruction Leader – <a href=\"https://www.txst.edu/slac.html\">Student Learning Assistance Center (SLAC)</a>",
+      "date": "August 2024 – Present",
+      "notes": [
+        "Lead collaborative problem-solving sessions in differential equations, and mentor first-year engineering students in mathematics, physics, and circuits.",
+        "Design structured review sessions and interactive learning activities.",
+        "Provide guidance on academic planning, time management, and professional development."
+      ]
+    },
+    {
+      "title": "Undergraduate Teaching Assistant – <a href=\"https://www.txst.edu/physics.html\">Physics Department</a>",
+      "date": "August 2024 – May 2026",
+      "notes": [
+        "Supported laboratory instruction across multiple physics lab sections involving instrumentation and experimental data analysis.",
+        "Guided students in data acquisition and analysis using LabVIEW, LoggerPro, Python, and MATLAB.",
+        "Developed real-time sensor visualization tools and automated analysis workflows for the labs."
+      ]
+    }
+  ],
+  "Leadership and service": [
+    {
+      "title": "Chapter President – IEEE Computer Society",
+      "date": "November 2026 – Present",
+      "notes": []
+    },
+    {
+      "title": "Career Catalyst Scholar – <a href=\"https://www.computer.org/publications/tech-news/insider-membership-news/2026-career-catalyst-recipients\">IEEE Computer Society</a>",
+      "date": "2026",
+      "notes": [
+        "One of 15 scholars selected nationwide. Presented EdgeGuard with my team at Qualcomm in San Diego."
+      ]
+    },
+    {
+      "title": "Secretary – <a href=\"https://ieeetxst.org/\">IEEE Texas State University Student Chapter</a>",
+      "date": "May 2025 – May 2026",
+      "notes": [
+        "Helped raise $10,000+ for a 200+ member student organization by presenting to the IEEE Central Texas Section.",
+        "Managed administrative operations, meeting records, and internal communications.",
+        "Led 30+ officers and interns in coordinating 25+ site visits and talks, alongside workshops and mentoring sessions.",
+        "Organized STEM outreach programs for K–12 students, including support for the Destination Imagination competition."
+      ]
+    }
+  ]
+}

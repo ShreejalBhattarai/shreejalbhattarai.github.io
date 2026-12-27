@@ -18,7 +18,7 @@ class Check(HTMLParser):
         if tag not in 'link meta img br hr source input'.split():
             self.stack.append(tag)
         if tag == 'img':
-            assert 'alt' in a
+            assert 'alt' in a and a.get('src') and a['src'].startswith('/'), a
         if tag == 'h1':
             self.headings += 1
         if 'id' in a:
@@ -43,6 +43,9 @@ for path in pages:
     check = Check()
     check.feed(html)
     assert not check.stack and check.headings == 1, path
+    assert ('<dialog ' in html) == ('class="zoom"' in html), path
+    for row_class, body in re.findall(r'<section class="(row[^"]*)">(.*?)</section>', html, re.S):
+        assert ('illustrated' in row_class) == ('<img ' in body), path
     for ref in check.refs:
         if ref.startswith('#'):
             assert ref[1:] in check.ids

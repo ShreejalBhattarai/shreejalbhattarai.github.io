@@ -11,21 +11,8 @@
     },
     "links": [
       "https://github.com/ShreejalBhattarai/8Bit_BrentKung_Parallel_Prefix_Adder"
-    ]
-  },
-  {
-    "slug": "quantum-devices",
-    "title": "Automated Quantum Device Characterization Platform",
-    "meta": "QCoDeS · Keithley 2400 · AFM · January 2025 – Present",
-    "summary": "I automated electrical measurements with QCoDeS and validated the setup on a MOSFET in preparation for quantum dot experiments.",
-    "images": {
-      "quantum-mosfet-iv.webp": "Log-log plot of measured MOSFET drain current against drain-source voltage for gate voltages from 4.5 to 8 V",
-      "quantum-setup.webp": "Two photos of the bench: a waveform generator on top of a Keithley SourceMeter, and a MOSFET wired on a breadboard"
-    },
-    "links": [
-      "https://github.com/ShreejalBhattarai/QCoDeS-framework-collection-for-characterization-using-kiethley-SMU-",
-      "/QS3_Poster_Revised.pdf"
-    ]
+    ],
+    "selected": true
   },
   {
     "slug": "openflexure",
@@ -38,7 +25,8 @@
     },
     "links": [
       "https://openflexure.org/"
-    ]
+    ],
+    "selected": true
   },
   {
     "slug": "edgeguard",
@@ -52,6 +40,21 @@
     },
     "links": [
       "https://github.com/ShreejalBhattarai/edgeguard"
+    ],
+    "selected": true
+  },
+  {
+    "slug": "quantum-devices",
+    "title": "Automated Quantum Device Characterization Platform",
+    "meta": "QCoDeS · Keithley 2400 · AFM · January 2025 – Present",
+    "summary": "I automated electrical measurements with QCoDeS and validated the setup on a MOSFET in preparation for quantum dot experiments.",
+    "images": {
+      "quantum-mosfet-iv.webp": "Log-log plot of measured MOSFET drain current against drain-source voltage for gate voltages from 4.5 to 8 V",
+      "quantum-setup.webp": "Two photos of the bench: a waveform generator on top of a Keithley SourceMeter, and a MOSFET wired on a breadboard"
+    },
+    "links": [
+      "https://github.com/ShreejalBhattarai/QCoDeS-framework-collection-for-characterization-using-kiethley-SMU-",
+      "/QS3_Poster_Revised.pdf"
     ]
   },
   {
@@ -71,7 +74,6 @@
     "title": "Dielectric Breakdown Test Fixture",
     "meta": "Keithley 2450 · Python · July 2026 – Present",
     "summary": "I developed a stepped-voltage test for thin films and used five bench tests to investigate false triggers.",
-    "images": {},
     "links": [
       "https://github.com/ShreejalBhattarai/ResistaMet-GUI"
     ]
@@ -94,7 +96,6 @@
     "title": "Enigma 2.0",
     "meta": "Raspberry Pi Pico · C · Pico SDK · July 2025 – March 2026",
     "summary": "A software replica of the Enigma cipher machine, with rotors, a reflector, and a plugboard in modular C. The host talks to it through a terminal over USB serial.",
-    "images": {},
     "links": [
       "https://github.com/ShreejalBhattarai/Enigma2.0"
     ]
@@ -104,7 +105,6 @@
     "title": "Bone-Density Deep Learning",
     "meta": "ResNet50 · Medical imaging · August 2024 – January 2026",
     "summary": "A ResNet50-based model trained on DXA scans for automated bone density analysis, using data augmentation, L2 regularization, early stopping, and learning-rate scheduling for a limited clinical dataset.",
-    "images": {},
     "links": []
   }
 ]

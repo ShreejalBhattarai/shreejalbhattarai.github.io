@@ -11,15 +11,26 @@ errors = []
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
     for theme in ('light', 'dark'):
-        tab = browser.new_page(color_scheme=theme, reduced_motion='reduce')
+        # Exercise both OS preferences. The first visit must always use light mode.
+        system = 'dark' if theme == 'light' else 'light'
+        tab = browser.new_page(color_scheme=system, reduced_motion='reduce')
         tab.on('pageerror', lambda error: errors.append(str(error)))
         tab.on('console', lambda msg: errors.append(msg.text) if msg.type == 'error' else None)
         tab.on('response', lambda response: errors.append(response.url) if response.status >= 400 else None)
+        tab.goto(base)
+        assert tab.locator('html').get_attribute('data-theme') == 'light'
+        if theme == 'dark':
+            tab.locator('#theme').click()
         for width in [375, 768, 1024, 1440, 1920]:
             tab.set_viewport_size({'width':width, 'height':900})
             for path in paths:
                 tab.goto(base + path)
                 assert tab.locator('html').get_attribute('data-theme') == theme
+                assert tab.locator('#theme').get_attribute('aria-pressed') == str(theme == 'dark').lower()
+                if path == '/education/':
+                    visible = tab.locator('.university img:visible')
+                    assert visible.count() == 1
+                    assert visible.get_attribute('src').endswith('-dark.png') == (theme == 'dark')
                 tab.evaluate("""async () => {
                   await document.fonts.ready;
                   await Promise.all([...document.images].map(img => {
