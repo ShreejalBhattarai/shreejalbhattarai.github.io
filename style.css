@@ -337,6 +337,30 @@ a:focus-visible {
   opacity: 1;
 }
 
+/* Wide screens: show portrait photos whole, over a blurred copy */
+@media (min-width: 769px) and (orientation: landscape) {
+  .hero-slide.is-portrait::before,
+  .hero-slide.is-portrait::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: inherit;
+  }
+
+  .hero-slide.is-portrait::before {
+    inset: -40px;
+    background-size: cover;
+    background-position: center;
+    filter: blur(28px);
+  }
+
+  .hero-slide.is-portrait::after {
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: 92% 50%;
+  }
+}
+
 /* Darkens the photos so the white text stays readable */
 .hero-slides::after {
   content: "";
@@ -634,6 +658,23 @@ a:focus-visible {
 .ProjectsSection .experience-box h4 {
   color: var(--text-muted);
   font-weight: 400;
+}
+
+.work-photo {
+  margin: 14px 0 0;
+  max-width: 280px;
+}
+
+.work-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.work-photo figcaption {
+  margin-top: 6px;
+  font-size: 0.9rem;
 }
 
 .WorkSection h3 a {
