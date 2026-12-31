@@ -1,3 +1,4 @@
+<p class="links"><a href="https://raw.githubusercontent.com/ShreejalBhattarai/8Bit_BrentKung_Parallel_Prefix_Adder/main/Final%20Layout/Brent_Kung_4L.MSK">Brent_Kung_4L.MSK</a></p>
 <h2>From logic to layout</h2>
 <p>In a ripple-carry adder, each bit waits for the carry from the previous bit. A Brent–Kung tree combines groups of bits in parallel, reducing the carry depth from O(n) to O(log n). Black cells compute group generate and propagate signals. Gray cells compute just the generate signal where that’s all the next stage needs.</p>
 <p>Avash Aryal, Alok Parajuli and I took the design from transistor schematics to a full 90 nm CMOS layout. We built a library of inverters, NAND, NOR, AND and OR gates, checked the cells against the design rules and routed the prefix network in Microwind.</p>
