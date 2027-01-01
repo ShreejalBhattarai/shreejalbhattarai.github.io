@@ -1,8 +1,11 @@
+
+
 """Generate the GitHub Pages tree with Python 3.10+."""
 from html import escape
 from pathlib import Path
 import json
-
+import markdown
+import frontmatter
 
 source = Path('source')
 origin = 'https://shreejalbhattarai.github.io'
@@ -137,6 +140,65 @@ for old,new in [('work','experience'),('projects','projects'),('education','educ
     write(old+'.html',f'''<!doctype html><html lang="en"><meta charset="utf-8">
 <title>{new.title()} — Shreejal Bhattarai</title><link rel="canonical" href="{origin}/{new}/">
 <meta http-equiv="refresh" content="0;url=/{new}/"><a href="/{new}/">{new.title()}</a></html>''')
+# Blog generation
+posts = []
+
+for file in (source / "blog").glob("*.md"):
+
+    post = frontmatter.load(file)
+
+    if post.get("publish") is not True:
+        continue
+
+    title = post.get("title", file.stem)
+    date = str(post.get("date", ""))
+    slug = file.stem
+    path = f"/blog/{slug}/"
+
+    content = markdown.markdown(
+        post.content,
+        extensions=[
+            "extra",
+            "fenced_code",
+            "codehilite",
+            "tables",
+            "toc",
+        ],
+    )
+
+    article = f"""
+    <article>
+        <a href="/blog/">← All posts</a>
+        <h1>{escape(title)}</h1>
+        <small>{escape(date)}</small>
+        {content}
+    </article>
+    """
+
+    page(path, title, title, article)
+
+    posts.append((date, title, path))
+
+
+# Blog index
+posts.sort(reverse=True)
+
+blog_html = "<h1>Blog</h1>"
+
+for date, title, path in posts:
+    blog_html += f"""
+    <p>
+        <small>{escape(date)}</small><br>
+        <a href="{escape(path)}">{escape(title)}</a>
+    </p>
+    """
+
+page(
+    "/blog/",
+    "Blog",
+    "Writing by Shreejal Bhattarai.",
+    blog_html,
+)
 write('robots.txt',f'User-agent: *\nAllow: /\nSitemap: {origin}/sitemap.xml\n')
 write('sitemap.xml','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
       ''.join(f'<url><loc>{u}</loc></url>\n' for u in urls)+'</urlset>\n')
