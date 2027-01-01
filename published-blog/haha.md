@@ -1,11 +1,18 @@
 ---
-title: Testing My Blog
-date: '2026-12-31'
+title: Testing Features
+date: '2027-01-01'
 publish: true
 ---
 
-Hello from Obsidian!
+## Introduction
 
-$$
-E = mc^2
-$$
+
+## Main Discussion
+
+
+## Final Thoughts
+
+
+## References
+
+- 
