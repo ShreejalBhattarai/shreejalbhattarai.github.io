@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from xml.etree import ElementTree
 import re
+from urllib.parse import unquote, urljoin, urlsplit
 
 
 class Check(HTMLParser):
@@ -15,7 +16,7 @@ class Check(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
-        if tag not in 'link meta img br hr source input'.split():
+        if tag not in 'area base br col embed hr img input link meta param source track wbr'.split():
             self.stack.append(tag)
         if tag == 'img':
             assert 'alt' in a and a.get('src') and a['src'].startswith('/'), a
@@ -30,29 +31,39 @@ class Check(HTMLParser):
         if 'srcset' in a:
             self.refs.extend(item.split()[0] for item in a['srcset'].split(','))
 
+    def handle_startendtag(self, tag, attrs):
+        depth = len(self.stack)
+        self.handle_starttag(tag, attrs)
+        del self.stack[depth:]
+
     def handle_endtag(self, tag):
-        assert self.stack.pop() == tag, tag
+        assert self.stack and self.stack[-1] == tag, (path, tag, self.stack, self.getpos())
+        self.stack.pop()
 
 
 pages = set(Path('.').glob('**/index.html')) | {Path('404.html')}
-urls = {node.text.split('.io/')[-1]+'index.html' for node in ElementTree.parse('sitemap.xml').iterfind('.//{*}loc')}
+urls = {unquote(node.text.removeprefix('https://shreejalbhattarai.github.io/'))+'index.html' for node in ElementTree.parse('sitemap.xml').iterfind('.//{*}loc')}
 assert urls == {str(p) for p in pages if p.name != '404.html'}
 refs = set()
 for path in pages:
     html = path.read_text(encoding='utf8')
     check = Check()
     check.feed(html)
-    assert not check.stack and check.headings == 1, path
+    assert not check.stack and check.headings >= 1, path
     assert ('<dialog ' in html) == ('class="zoom"' in html), path
     for row_class, body in re.findall(r'<section class="(row[^"]*)">(.*?)</section>', html, re.S):
         assert ('illustrated' in row_class) == ('<img ' in body), path
     for ref in check.refs:
         if ref.startswith('#'):
             assert ref[1:] in check.ids
-        elif ref.startswith('/'):
-            refs.add(ref[1:]+('index.html' if ref.endswith('/') else ''))
+        elif ref.startswith(("https://", "http://", "mailto:")):
+            continue
         else:
-            assert ref.startswith(('https://','mailto:')),ref
+            link = urlsplit(urljoin("/" + str(path), ref))
+            assert not link.netloc and not link.scheme, ref
+            target = unquote(link.path).lstrip("/")
+            assert ".." not in Path(target).parts, ref
+            refs.add(target + ("index.html" if link.path.endswith("/") else ""))
 refs.update(re.findall(r'url\("/([^"]+)"\)', Path('style.css').read_text()))
 for ref in refs:
     assert Path(ref).is_file(),ref

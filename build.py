@@ -1,15 +1,18 @@
+"""Run build_site.py directly or via this legacy entry point."""
+if __name__ == "__main__":
+    from build_site import build
+    build()
+    raise SystemExit
 
-
-"""Generate the GitHub Pages tree with Python 3.10+."""
 from html import escape
 from pathlib import Path
 import json
-import markdown
-import frontmatter
 import shutil
-import re
+from urllib.parse import quote, unquote
+from articles import catalog, regular
 
-source = Path('source')
+root = Path(__file__).resolve().parent
+source = root / 'source'
 origin = 'https://shreejalbhattarai.github.io'
 nav = ['Research', 'Projects', 'Experience', 'Education']
 urls = []
@@ -20,7 +23,9 @@ def read(name):
 
 
 def write(path, content):
-    out = Path(path)
+    out = Path(unquote(path))
+    if out.is_absolute() or ".." in out.parts:
+        raise ValueError(path)
     out.parent.mkdir(exist_ok=True, parents=True)
     out.write_text(content, encoding='utf8')
 
@@ -145,48 +150,13 @@ for old,new in [('work','experience'),('projects','projects'),('education','educ
 # Blog generation
 posts = []
 
-# Copy blog images
-assets = source / "blog" / "assets"
-
-if assets.exists():
-    shutil.copytree(
-        assets,
-        Path("blog/assets"),
-        dirs_exist_ok=True
-    )
-
-for file in (source / "blog").glob("*.md"):
-
-    post = frontmatter.load(file)
-
-    if post.get("publish") is not True:
-        continue
-
-    title = post.get("title", file.stem)
-    date = str(post.get("date", ""))
-    slug = file.stem
-    path = f"/blog/{slug}/"
-
-    content = markdown.markdown(
-        post.content,
-        extensions=[
-            "extra",
-            "fenced_code",
-            "codehilite",
-            "tables",
-            "toc",
-            "pymdownx.arithmatex",
-        ],
-        extension_configs={
-            "pymdownx.arithmatex": {
-                "generic": True
-            }
-        },
-    )
-    content = content.replace(
-        'src="assets/',
-        'src="/blog/assets/'
-    )
+public = root / "published-blog"
+for name, title, date, content, assets in catalog(public):
+    path = "/blog/" + quote(name[:-3]) + "/"
+    for asset in assets:
+        target = Path("blog") / asset
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(regular(public, asset), target)
 
     article = f"""
     <article>

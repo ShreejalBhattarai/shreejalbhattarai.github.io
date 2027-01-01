@@ -1,8 +1,6 @@
-
 ---
 title: Welcome to My Blog
-date: 2026-12-31
-tags: [Personal]
+date: '2026-12-31'
 publish: true
 ---
 ![](assets/IMG_1221.jpeg)

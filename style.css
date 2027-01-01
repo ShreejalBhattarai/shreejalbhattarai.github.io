@@ -180,3 +180,10 @@ article div.arithmatex {
 article mjx-container[display="true"] {
     margin: 0.5rem 0 !important;
 }
+
+article pre, article table { display: block; overflow-x: auto }
+.codehilite .k, .codehilite .kn, .codehilite .kd { color: #7b3ead; font-weight: bold }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #087253 }
+.codehilite .c1 { font-style: italic }
+[data-theme=dark] .codehilite :is(.k,.kn,.kd) { color: #dcb1ff }
+[data-theme=dark] .codehilite :is(.s,.s1,.s2) { color: #84e1bf }
