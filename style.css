@@ -165,3 +165,18 @@ body:has(dialog[open]) { overflow: hidden }
   nav { column-gap: .25rem }
   .intro .links { gap: .45rem }
 }
+/* Mathematical equations */
+article .arithmatex {
+    color: inherit;
+}
+
+article div.arithmatex {
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin: 1.5rem 0;
+    padding: 0.5rem 0;
+}
+
+article mjx-container[display="true"] {
+    margin: 0.5rem 0 !important;
+}

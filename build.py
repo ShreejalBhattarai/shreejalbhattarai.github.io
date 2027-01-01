@@ -175,7 +175,13 @@ for file in (source / "blog").glob("*.md"):
             "codehilite",
             "tables",
             "toc",
+            "pymdownx.arithmatex",
         ],
+        extension_configs={
+            "pymdownx.arithmatex": {
+                "generic": True
+            }
+        },
     )
     content = content.replace(
         'src="assets/',
@@ -189,6 +195,10 @@ for file in (source / "blog").glob("*.md"):
         <small>{escape(date)}</small>
         {content}
     </article>
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+    </script>
     """
 
     page(path, title, title, article)
