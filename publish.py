@@ -1,6 +1,8 @@
 """Publish one explicitly named note. Requires a clean, synchronized main."""
 import argparse
+import fcntl
 import hashlib
+import json
 from contextlib import contextmanager
 import os
 from pathlib import Path
@@ -32,15 +34,16 @@ def git(root, *args):
 
 @contextmanager
 def lock(root):
-    path = Path(git(root, "rev-parse", "--absolute-git-dir")) / "blog-publish.lock"
-    try:
-        path.mkdir()
-    except FileExistsError:
-        raise RuntimeError("Publisher busy or stale .git/blog-publish.lock") from None
-    try:
+    directory = Path(git(root, "rev-parse", "--absolute-git-dir"))
+    if (directory / "blog-publish.lock").exists():
+        raise RuntimeError("Legacy publisher busy or stale .git/blog-publish.lock")
+    # Keep one stable inode. The OS releases the lock even after process death.
+    with (directory / "blog-publish.lck").open("a") as stream:
+        try:
+            fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise RuntimeError("Publisher busy. Wait and retry.") from None
         yield
-    finally:
-        path.rmdir()
 
 
 def preflight(root):
@@ -59,8 +62,9 @@ def preflight(root):
     return tip
 
 
-def export(work, public, raw, remove, digest=None):
-    name = filename(raw)
+def export(work, public, raw, remove, digest=None, target_name=None):
+    filename(raw)
+    name = filename(target_name or raw)
     target = public / name
     before = {key: assets for key, _, _, _, assets in catalog(public)}
     if any(key.casefold() == name.casefold() and key != name for key in before):
@@ -96,28 +100,53 @@ def export(work, public, raw, remove, digest=None):
     return sorted({name} | old | assets)
 
 
-def publish(raw, remove=False, root=ROOT, digest=None):
+def publish(raw, remove=False, root=ROOT, digest=None, target_name=None, base=None):
     filename(raw)
+    name = filename(target_name or raw)
     with lock(root), tempfile.TemporaryDirectory() as temp:
         tip = preflight(root)
-        if (root / "source").is_symlink():
-            raise ValueError("Linked source folder")
+        work = workspace(root)
+        if base and tip != base:
+            raise ValueError("Catalog changed. Reopen the manager.")
+        if remove and digest:
+            verify(work, raw, digest)
         candidate = Path(temp) / "candidate"
         git(root, "clone", "--no-local", "--quiet", str(root), str(candidate))
         public = candidate / "published-blog"
-        paths = export(root / "source/blog", public, raw, remove, digest)
-        subprocess.run([sys.executable, "build_site.py"], cwd=candidate, check=True)
+        paths = export(work, public, raw, remove, digest, name)
+        build = subprocess.run([sys.executable, "build_site.py"], cwd=candidate,
+                               text=True, capture_output=True)
+        if build.returncode and base:
+            reason = next((line for line in build.stderr.splitlines()
+                           if line.startswith(("AssertionError", "ValueError", "FileNotFoundError"))),
+                          "Check links, required public files and Python dependencies.")
+            raise ValueError(f"Site validation failed. {reason}")
+        build.check_returncode()
         git(candidate, "add", "--", *["published-blog/" + p for p in paths])
         if not git(candidate, "diff", "--cached", "--name-only"):
             return "No public changes. No push."
-        action = "Unpublish" if remove else "Publish"
+        updating = (root / "published-blog" / name).exists()
+        action = "Unpublish" if remove else "Update" if updating else "Publish"
         git(candidate, "-c", "user.name=" + git(root, "config", "user.name"),
             "-c", "user.email=" + git(root, "config", "user.email"),
-            "commit", "-m", f"{action} {raw}")
+            "commit", "-m", f"{action} {name}")
         commit = git(candidate, "rev-parse", "HEAD")
         git(root, "fetch", "--no-tags", str(candidate), commit)
         if preflight(root) != tip:
             raise ValueError("Branch changed during build")
+        if base:
+            # In the editor, keep the catalog intact on a rejected push.
+            if digest:
+                verify(work, raw, digest)
+            try:
+                git(root, "push", "origin", commit + ":refs/heads/main")
+            except (RuntimeError, subprocess.TimeoutExpired) as error:
+                raise RuntimeError(f"Push unconfirmed. Local note retained. {error}") from None
+            try:
+                git(root, "merge", "--ff-only", "--no-overwrite-ignore", commit)
+            except (RuntimeError, subprocess.TimeoutExpired):
+                raise RuntimeError("Pushed but local sync failed. Review main. Note retained.") from None
+            return f"Pushed {commit[:10]}. Deployment pending verification."
         git(root, "merge", "--ff-only", "--no-overwrite-ignore", commit)
         try:
             git(root, "push", "origin", commit + ":refs/heads/main")
@@ -126,13 +155,116 @@ def publish(raw, remove=False, root=ROOT, digest=None):
         return f"Pushed {commit[:10]}. Check Actions for deployment."
 
 
+def workspace(root):
+    work = root / "source/blog"
+    if work.parent.is_symlink() or work.is_symlink() or not work.is_dir():
+        raise ValueError("Writing folder unavailable or linked. Check the vault mount.")
+    return work
+
+
+def verify(work, raw, digest):
+    text = regular(work, filename(raw)).read_text(encoding="utf8")
+    if hashlib.sha256(text.encode()).hexdigest() != digest:
+        raise ValueError("Saved note changed or wrong vault link. Reopen it and retry.")
+
+
+def snapshot(root):
+    if git(root, "ls-files", "source/blog") or not git(root, "check-ignore", "source/blog/probe.md"):
+        raise ValueError("Writing folder must be ignored and untracked.")
+    if git(root, "status", "--porcelain", "--untracked-files=all", "--", "published-blog"):
+        raise ValueError("Review uncommitted changes to published-blog first.")
+    return git(root, "rev-parse", "HEAD")
+
+
+def inventory(root, aliases, raw=None, digest=None):
+    """Compare only counterparts of public articles, without contacting GitHub."""
+    with lock(root):
+        base = snapshot(root)
+        work = workspace(root)
+        if raw:
+            verify(work, raw, digest)
+        public = root / "published-blog"
+        rows = []
+        for name, title, _, _, assets in catalog(public):
+            local = filename(aliases.get(name, name))
+            status = "Modified since publication"
+            path = work / local
+            if not path.exists() and not path.is_symlink():
+                status = "Missing local copy"
+            else:
+                try:
+                    clean = article(regular(work, local).read_text(encoding="utf8"))[3]
+                    if clean == regular(public, name).read_text(encoding="utf8") and all(
+                        regular(work, a).read_bytes() == regular(public, a).read_bytes()
+                        for a in assets
+                    ):
+                        status = "Matches published copy"
+                except (OSError, ValueError):
+                    status = "Modified or invalid local copy"
+            rows.append(dict(name=name, title=title, local=local, status=status))
+        if snapshot(root) != base:
+            raise ValueError("Catalog changed while reading. Retry.")
+        return dict(base=base, rows=rows)
+
+
+def restore(root, raw, target_name, base):
+    """Copy public files into an ignored workspace. Existing bytes always win."""
+    with lock(root):
+        if snapshot(root) != base:
+            raise ValueError("Catalog changed. Reopen the manager.")
+        work = workspace(root)
+        public = root / "published-blog"
+        name = filename(target_name)
+        note = filename(raw)
+        assets = {key: refs for key, _, _, _, refs in catalog(public)}.get(name)
+        if assets is None:
+            raise ValueError("No such published article")
+        if (work / note).exists() or (work / note).is_symlink():
+            raise ValueError("Local note already exists. Nothing overwritten.")
+        pending = []
+        for asset in sorted(assets):
+            source = regular(public, asset)
+            dest = work / asset
+            if dest.parent.is_symlink() or dest.is_symlink():
+                raise ValueError("Linked attachment path")
+            if dest.exists():
+                if regular(work, asset).read_bytes() != source.read_bytes():
+                    raise ValueError(f"Local attachment differs. Preserved {asset}")
+            else:
+                pending.append((source, dest))
+        # The note appears last. A retry can reuse identical restored assets.
+        pending.append((regular(public, name), work / note))
+        for source, dest in pending:
+            dest.parent.mkdir(exist_ok=True)
+            with source.open("rb") as src, dest.open("xb") as out:
+                shutil.copyfileobj(src, out)
+        return "Restored public Markdown and missing attachments. Private metadata is unavailable."
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("note")
-    parser.add_argument("--unpublish", action="store_true")
+    parser.add_argument("note", nargs="?")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--unpublish", action="store_true")
+    mode.add_argument("--inventory", action="store_true")
+    mode.add_argument("--restore", action="store_true")
+    parser.add_argument("--aliases", default="{}")
+    parser.add_argument("--base")
+    parser.add_argument("--target")
     parser.add_argument("--digest")
     args = parser.parse_args()
     try:
-        print(publish(args.note, args.unpublish, digest=args.digest))
+        if args.inventory:
+            aliases = json.loads(args.aliases)
+            if not isinstance(aliases, dict) or not all(isinstance(v, str) for v in aliases.values()):
+                raise ValueError("Invalid private filename associations")
+            print(json.dumps(inventory(ROOT, aliases, args.note, args.digest)))
+        elif not args.note:
+            parser.error("supply a note filename")
+        elif args.restore:
+            print(restore(ROOT, args.note, args.target or args.note, args.base))
+        else:
+            print(publish(args.note, args.unpublish, digest=args.digest,
+                          target_name=args.target, base=args.base))
     except (ValueError, OSError, RuntimeError, subprocess.SubprocessError) as error:
         sys.exit(f"Publishing stopped. {error}")

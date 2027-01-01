@@ -1,4 +1,5 @@
 """Offline tests. All Git mutations occur under TemporaryDirectory."""
+import hashlib
 from pathlib import Path
 import shutil
 import subprocess
@@ -8,7 +9,7 @@ import unittest
 from unittest.mock import patch
 
 from articles import article, catalog, filename, render
-from publish import ROOT, export, git, lock, publish
+from publish import ROOT, export, git, inventory, lock, publish, restore
 
 
 def note(body="Hello", flag="publish: true"):
@@ -117,7 +118,7 @@ class Workspace(unittest.TestCase):
 
     def test_absent_workspace(self):
         self.export_one()
-        self.work.rename(self.root / "offline")
+        self.work.rename(self.root.parent / "offline")
         with self.assertRaises(ValueError):
             self.export_one()
         self.assertTrue((self.public / self.file.name).exists())
@@ -229,3 +230,154 @@ class Workspace(unittest.TestCase):
         with self.assertRaises(subprocess.CalledProcessError):
             self.send()
         self.assertFalse((self.public / self.file.name).exists())
+
+    def editor(self, target=None, remove=False):
+        base = git(self.root, "rev-parse", "HEAD")
+        digest = hashlib.sha256(self.file.read_bytes()).hexdigest()
+        return self.send(target_name=target, remove=remove, base=base, digest=digest)
+
+    def test_editor_lifecycle(self):
+        self.init_git()
+        self.assertIn("Deployment pending", self.editor())
+        old = git(self.remote, "rev-parse", "main")
+        self.assertIn("No public changes", self.editor())
+        self.assertEqual(old, git(self.remote, "rev-parse", "main"))
+        self.file.write_text(note("Changed body"))
+        self.assertIn("Pushed", self.editor())
+        self.assertIn("Changed body", git(self.remote, "show", "main:published-blog/My IC.md"))
+        self.assertFalse((self.public / "assets/a.png").exists())
+        self.assertIn("Pushed", self.editor(remove=True))
+        self.assertTrue(self.file.exists() and self.image.exists())
+        self.assertIn("Pushed", self.editor())
+
+    def test_renamed_unicode(self):
+        self.init_git()
+        self.editor()
+        old = self.file.name
+        self.file = self.file.rename(self.work / "Logic α 日本.md")
+        self.file.write_text(note("Updated after rename"))
+        self.editor(old)
+        self.assertFalse((self.public / self.file.name).exists())
+        self.assertIn("Updated after rename", (self.public / old).read_text())
+        self.assertNotIn(self.file.name, git(self.remote, "log", "-1", "--format=%s"))
+        report = inventory(self.root, {old: self.file.name})
+        self.assertEqual(next(r for r in report["rows"] if r["name"] == old)["status"],
+                         "Matches published copy")
+        self.editor(old, remove=True)
+        self.assertFalse((self.public / old).exists())
+
+    def test_public_inventory_and_restore(self):
+        self.init_git()
+        self.editor()
+        name = self.file.name
+        self.image.write_bytes(b"new image")
+        self.assertIn("Modified since publication", str(inventory(self.root, {})))
+        self.file.unlink()
+        report = inventory(self.root, {})
+        self.assertTrue(any(r["name"] == name and r["status"] == "Missing local copy"
+                            for r in report["rows"]))
+        with self.assertRaisesRegex(ValueError, "differs"):
+            restore(self.root, name, name, report["base"])
+        self.assertEqual(self.image.read_bytes(), b"new image")
+        self.image.unlink()
+        restore(self.root, name, name, report["base"])
+        self.assertEqual(self.image.read_bytes(), b"image")
+        self.assertEqual(self.file.read_bytes(), (self.public / name).read_bytes())
+        self.file.write_text("private changes")
+        with self.assertRaisesRegex(ValueError, "already exists"):
+            restore(self.root, name, name, report["base"])
+        self.assertEqual(self.file.read_text(), "private changes")
+
+    def test_missing_source_never_withdraws(self):
+        self.init_git()
+        self.editor()
+        self.work.rename(self.root.parent / "offline")
+        with self.assertRaisesRegex(ValueError, "unavailable"):
+            self.send(remove=True)
+        self.assertTrue((self.public / self.file.name).exists())
+
+    def test_confirmed_missing_note_removal(self):
+        self.init_git()
+        self.editor()
+        self.file.unlink()
+        base = inventory(self.root, {})["base"]
+        self.send(remove=True, base=base)
+        self.assertFalse((self.public / self.file.name).exists())
+        self.assertTrue(self.image.exists())
+
+    def test_changed_snapshot(self):
+        self.init_git()
+        old = inventory(self.root, {})["base"]
+        self.editor()
+        with self.assertRaisesRegex(ValueError, "Catalog changed"):
+            self.send(remove=True, base=old)
+        with self.assertRaisesRegex(ValueError, "changed"):
+            self.send(remove=True, base=git(self.root, "rev-parse", "HEAD"), digest="stale")
+        self.assertTrue(self.file.exists() and (self.public / self.file.name).exists())
+
+    def test_editor_push_rejection_and_retry(self):
+        self.init_git()
+        self.editor()
+        tip = git(self.root, "rev-parse", "HEAD")
+        hook = self.remote / "hooks/pre-receive"
+        hook.write_text("#!/bin/sh\necho 'Authentication failed' >&2\nexit 1\n")
+        hook.chmod(0o700)
+        with self.assertRaisesRegex(RuntimeError, "Push unconfirmed.*credentials"):
+            self.editor(remove=True)
+        self.assertEqual(tip, git(self.root, "rev-parse", "HEAD"))
+        self.assertTrue(self.file.exists() and (self.public / self.file.name).exists())
+        hook.unlink()
+        self.editor(remove=True)
+
+    def test_interrupted_before_push(self):
+        self.init_git()
+        tip = git(self.root, "rev-parse", "HEAD")
+        def interrupt(root, *args):
+            if args[0] == "push":
+                raise KeyboardInterrupt
+            return git(root, *args)
+
+        with patch("publish.git", side_effect=interrupt), self.assertRaises(KeyboardInterrupt):
+            self.editor()
+        self.assertEqual(tip, git(self.remote, "rev-parse", "main"))
+        self.assertTrue(self.file.exists())
+        self.editor()
+
+    def test_restore_rejects_links_and_escapes(self):
+        self.init_git()
+        self.editor()
+        name = self.file.name
+        base = git(self.root, "rev-parse", "HEAD")
+        self.file.unlink()
+        self.image.unlink()
+        self.image.symlink_to(self.work / "draft.md")
+        for raw in (name, "../other.md"):
+            with self.assertRaises(ValueError):
+                restore(self.root, raw, name, base)
+        self.assertFalse(self.file.exists())
+
+    def test_link_on_another_host_cannot_select_private_file(self):
+        _, assets = render("[other site](https://example.org/blog/assets/private.jpg)")
+        self.assertEqual(assets, set())
+
+    def test_editor_invalid_and_missing_asset(self):
+        self.init_git()
+        self.image.unlink()
+        with self.assertRaisesRegex(ValueError, "Missing"):
+            self.editor()
+        self.file.write_text(note(flag="publish: false"))
+        with self.assertRaisesRegex(ValueError, "Private"):
+            self.editor()
+        self.file.write_text(note("[broken](/absent/)"))
+        with self.assertRaisesRegex(ValueError, "absent"):
+            self.editor()
+        self.assertFalse((self.public / self.file.name).exists())
+
+    def test_crashed_process_releases_lock(self):
+        self.init_git()
+        code = ("import os,sys; from pathlib import Path; from publish import lock; "
+                "held=lock(Path(sys.argv[1])); held.__enter__(); os._exit(7)")
+        child = subprocess.run([sys.executable, "-c", code, str(self.root)], cwd=ROOT)
+        self.assertEqual(child.returncode, 7)
+        with lock(self.root):
+            self.assertTrue(self.file.exists())
