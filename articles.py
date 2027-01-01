@@ -26,9 +26,10 @@ def regular(root, relative):
 
 
 def filename(name):
+    name = unicodedata.normalize("NFC", name)
     if not re.fullmatch(r"[\w-][\w .()-]*\.md", name) or name.casefold() == "assets.md":
         raise ValueError("Use a top-level .md filename with letters, numbers, spaces or hyphens")
-    return unicodedata.normalize("NFC", name)
+    return name
 
 
 def article(text):
@@ -94,7 +95,10 @@ class References(HTMLParser):
         for key, ref in attrs:
             if key not in ("src", "href") or not ref:
                 continue
-            path = unquote(urlsplit(ref).path, errors="strict")
+            url = urlsplit(ref)
+            if url.scheme or url.netloc:
+                continue
+            path = unquote(url.path, errors="strict")
             if path.startswith("/blog/assets/"):
                 name = path.removeprefix("/blog/")
                 if not re.fullmatch(r"assets/[\w-][\w .()-]*\.(?:png|jpe?g|webp|gif|avif|pdf)", name, re.I):
