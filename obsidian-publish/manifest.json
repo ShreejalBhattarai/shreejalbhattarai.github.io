@@ -1,0 +1,9 @@
+{
+  "id": "shreejal-publish",
+  "name": "Publish Blog",
+  "version": "1.0.0",
+  "minAppVersion": "1.6.0",
+  "description": "Publish the active Blogs note through Git and GitHub Pages.",
+  "author": "Shreejal Bhattarai",
+  "isDesktopOnly": true
+}

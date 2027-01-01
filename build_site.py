@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parent
 
 
 def build():
+    if not __debug__:
+        raise RuntimeError("Validation requires Python assertions")
     destination = ROOT / "_site"
     if destination.is_symlink():
         raise ValueError("Refusing linked _site")
@@ -20,13 +22,14 @@ def build():
         output = Path(tmp) / "public"
         output.mkdir()
         for asset in (ROOT / "public-files.txt").read_text().splitlines():
+            source = regular(ROOT, asset)
             target = output / asset
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(regular(ROOT, asset), target)
+            shutil.copyfile(source, target)
         previous = Path.cwd()
         try:
             os.chdir(output)
-            runpy.run_path(str(ROOT / "build.py"))
+            runpy.run_path(str(ROOT / "build.py"), run_name="portfolio_generator")
             subprocess.run([sys.executable, str(ROOT / "check.py")], check=True)
         finally:
             os.chdir(previous)

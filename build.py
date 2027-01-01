@@ -4,6 +4,9 @@ if __name__ == "__main__":
     build()
     raise SystemExit
 
+if __name__ != "portfolio_generator":
+    raise RuntimeError("Use build_site.py")
+
 from html import escape
 from pathlib import Path
 import json

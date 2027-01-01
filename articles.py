@@ -53,7 +53,7 @@ def article(text):
                 or flag.value != "true" or header[flag.start_mark.index:flag.end_mark.index] != "true"):
             raise ValueError("Private note. Require literal publish: true")
         meta = yaml.safe_load(header)
-    except (yaml.YAMLError, OverflowError, RecursionError) as error:
+    except (yaml.YAMLError, OverflowError, RecursionError):
         raise ValueError("Malformed YAML front matter") from None
     title = meta.get("title")
     if not isinstance(title, str) or not title.strip() or "\n" in title:
@@ -116,6 +116,7 @@ def catalog(folder):
     seen = set()
     if folder.is_symlink() or not folder.is_dir():
         raise ValueError("Public export directory missing or linked")
+    files = {}
     for path in sorted(folder.glob("*.md")):
         name = filename(path.name)
         if name.casefold() in seen:
@@ -123,4 +124,7 @@ def catalog(folder):
         seen.add(name.casefold())
         title, date, body, _ = article(regular(folder, path.name).read_text(encoding="utf8"))
         content, assets = render(body)
+        for asset in assets:
+            if files.setdefault(asset.casefold(), asset) != asset:
+                raise ValueError("Conflicting attachment spelling")
         yield name, title, date, content, assets
