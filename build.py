@@ -6,6 +6,8 @@ from pathlib import Path
 import json
 import markdown
 import frontmatter
+import shutil
+import re
 
 source = Path('source')
 origin = 'https://shreejalbhattarai.github.io'
@@ -143,6 +145,16 @@ for old,new in [('work','experience'),('projects','projects'),('education','educ
 # Blog generation
 posts = []
 
+# Copy blog images
+assets = source / "blog" / "assets"
+
+if assets.exists():
+    shutil.copytree(
+        assets,
+        Path("blog/assets"),
+        dirs_exist_ok=True
+    )
+
 for file in (source / "blog").glob("*.md"):
 
     post = frontmatter.load(file)
@@ -164,6 +176,10 @@ for file in (source / "blog").glob("*.md"):
             "tables",
             "toc",
         ],
+    )
+    content = content.replace(
+        'src="assets/',
+        'src="/blog/assets/'
     )
 
     article = f"""
